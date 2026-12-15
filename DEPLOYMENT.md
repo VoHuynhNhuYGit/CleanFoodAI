@@ -1,0 +1,61 @@
+# Đóng gói và triển khai
+
+Bản mặc định chạy Guest. Quy trình dưới đây tách bản thử nội bộ khỏi bản kết nối dự án thật. Chưa phát hành store, chưa triển khai Firebase từ workspace này. Xem [SETUP](SETUP.md) để chuẩn bị SDK và chạy kiểm thử.
+
+## Web
+
+Bắt đầu tại thư mục gốc với Flutter trong PATH. Cài đặt phụ thuộc theo [SETUP](SETUP.md).
+
+```powershell
+Set-Location frontend
+flutter build web --release --no-wasm-dry-run --no-web-resources-cdn -t lib/main.dart
+python -m http.server 8712 --bind 127.0.0.1 --directory build/web
+```
+
+Truy cập [bản chạy tại máy](http://127.0.0.1:8712/). Phục vụ toàn bộ frontend/build/web, bao gồm assets, vision, wasm, worker và model. Dùng HTTPS ngoài localhost. Xác nhận tệp .wasm có MIME application/wasm và các URL JS trả đúng nội dung. Kiểm tra refresh, camera, IndexedDB và khả năng tải tài nguyên qua mạng chậm. Khi nâng phiên bản cần giữ cùng origin và thử dữ liệu phiên bản trước. Lưu một bản build đã kiểm tra để có thể khôi phục khi cần.
+
+## Android
+
+Chạy trong frontend.
+
+```powershell
+flutter build apk --debug -t lib/main.dart
+```
+
+Tệp thử nghiệm ở `build/app/outputs/flutter-apk/app-debug.apk`. Không phát hành APK debug. Để đưa lên store, chốt applicationId, tăng version trong pubspec, cấu hình khóa ký release riêng trong Gradle qua biến bí mật, xác minh fingerprint và bỏ cấu hình ký debug cho release nếu còn. Không đưa keystore vào kho. Chạy `flutter build appbundle --release -t lib/main.dart` sau khi cấu hình. Thử nâng bản tại chỗ trên thiết bị ARM64, camera, ảnh lớn, nhắc bữa sau khởi động lại và mất mạng. Không hạ version DB khi quay lại bản cũ.
+
+## iOS
+
+Mở dự án trong frontend/ios. Chạy Flutter từ frontend.
+
+Cần macOS. Kiểm tra bundle ID, quyền ảnh và camera, thông báo, phiên bản iOS tối thiểu theo các pod, provisioning và ký ứng dụng. Thử trên iPhone thật, sau đó dùng `flutter build ipa --release` và xác minh archive trong Xcode. Chưa xác minh được build hoặc TFLite iOS trên Windows.
+
+## Kết nối dự án Firebase riêng
+
+1. Tạo dự án thử riêng, đăng ký ứng dụng đúng nền tảng, bật email/mật khẩu, thêm domain được phép, tạo Firestore, kiểm tra vùng Functions và chi phí. Đảm bảo tài khoản triển khai có quyền phù hợp. Chạy bộ test Emulator trước.
+2. Lấy thông số client của từng app từ cấu hình Firebase. Tạo `firebase.local.json` trong frontend cho đúng nền tảng. Dùng mẫu dưới đây và thay các giá trị rỗng. Không nhúng tài khoản dịch vụ, khóa riêng hoặc mật khẩu. Mã client có thể đọc được các define.
+3. Thêm `--dart-define-from-file=firebase.local.json` vào lệnh run hoặc build. Không kết hợp với FIREBASE_EMULATOR. Kiểm tra khởi tạo Firebase và xác thực trước khi bật sync. Khi thiếu cấu hình, dùng Guest.
+4. Khi đã được phép phát hành, chọn rõ project đích. Kiểm tra rules và indexes, triển khai Functions, sau đó Hosting với nội dung frontend/build/web đã kiểm tra. Chạy nhóm lệnh sau từ thư mục gốc CleanFoodAI.
+
+```json
+{
+  "FIREBASE_PROJECT_ID": "",
+  "FIREBASE_API_KEY": "",
+  "FIREBASE_APP_ID": "",
+  "FIREBASE_SENDER_ID": ""
+}
+```
+
+```powershell
+$cli = ".\backend\functions\node_modules\.bin\firebase.cmd"
+& $cli login
+& $cli deploy --project PROJECT_ID --only "firestore:rules,firestore:indexes,functions"
+Push-Location frontend
+try {
+    flutter build web --no-web-resources-cdn --dart-define-from-file=firebase.local.json
+    if ($LASTEXITCODE -ne 0) { throw "Build Web lỗi" }
+} finally { Pop-Location }
+& $cli deploy --project PROJECT_ID --only hosting
+```
+
+Kiểm tra bằng hai tài khoản thử và hai thiết bị. Xác minh mỗi người chỉ đọc được dữ liệu của mình, ghi qua callable, sửa khi offline, nối lại, chọn phiên bản khi xung đột, xóa tài khoản và kiểm tra bản còn trên các máy. Trước khi mở công khai cần chốt App Check, chính sách lưu và xóa, giám sát chi phí, nhật ký đã ẩn thông tin cá nhân, thông báo quyền riêng tư và quy trình khôi phục backend. Không bật upload ảnh. Xem [kiến trúc](docs/ARCHITECTURE.md) và [các việc còn lại](docs/BACKLOG.md).

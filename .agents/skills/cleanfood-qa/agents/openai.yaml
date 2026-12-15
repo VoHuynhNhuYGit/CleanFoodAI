@@ -1,0 +1,4 @@
+interface:
+  display_name: "CleanFoodAI · Kiểm thử và nghiệm thu"
+  short_description: "Đối chiếu yêu cầu, lập ca kiểm thử và kiểm tra bản demo"
+  default_prompt: "Dùng $cleanfood-qa để lập kế hoạch nghiệm thu P0 offline trên Android, ghi rõ bằng chứng còn thiếu."

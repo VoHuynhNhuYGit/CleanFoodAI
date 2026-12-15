@@ -1,0 +1,4 @@
+interface:
+  display_name: "CleanFoodAI · Đặc tả chức năng"
+  short_description: "Nối từng chức năng với màn hình, dữ liệu và ca kiểm thử"
+  default_prompt: "Dùng $cleanfood-feature để thiết kế luồng từ quét món đến lưu nhật ký, gồm cả lỗi lưu và thử lại."

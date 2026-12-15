@@ -1,0 +1,800 @@
+[
+  {
+    "id": "168935",
+    "name": "Cơm trắng",
+    "category": "Tinh bột",
+    "prep": "Gạo dài nấu với muối",
+    "icon": "🍚",
+    "source": "USDA SR Legacy 04/2018 · FDC 168935",
+    "values": [
+      130.0,
+      2.69,
+      28.17,
+      0.28
+    ]
+  },
+  {
+    "id": "169704",
+    "name": "Cơm gạo lứt",
+    "category": "Tinh bột",
+    "prep": "Gạo dài đã nấu",
+    "icon": "🍚",
+    "source": "USDA SR Legacy 04/2018 · FDC 169704",
+    "values": [
+      123.0,
+      2.74,
+      25.58,
+      0.97
+    ]
+  },
+  {
+    "id": "168914",
+    "name": "Bún gạo",
+    "category": "Tinh bột",
+    "prep": "Sợi gạo đã luộc, chưa thêm nước dùng",
+    "icon": "🍜",
+    "source": "USDA SR Legacy 04/2018 · FDC 168914",
+    "values": [
+      108.0,
+      1.79,
+      24.01,
+      0.2
+    ]
+  },
+  {
+    "id": "172675",
+    "name": "Bánh mì Pháp",
+    "category": "Tinh bột",
+    "prep": "Bánh mì không nhân",
+    "icon": "🥖",
+    "source": "USDA SR Legacy 04/2018 · FDC 172675",
+    "values": [
+      272.0,
+      10.75,
+      51.88,
+      2.42
+    ]
+  },
+  {
+    "id": "174925",
+    "name": "Bánh mì nướng",
+    "category": "Tinh bột",
+    "prep": "Bánh mì trắng không nhân",
+    "icon": "🍞",
+    "source": "USDA SR Legacy 04/2018 · FDC 174925",
+    "values": [
+      290.0,
+      9.0,
+      54.5,
+      4.0
+    ]
+  },
+  {
+    "id": "168484",
+    "name": "Khoai lang",
+    "category": "Tinh bột",
+    "prep": "Luộc bỏ vỏ",
+    "icon": "🍠",
+    "source": "USDA SR Legacy 04/2018 · FDC 168484",
+    "values": [
+      76.0,
+      1.37,
+      17.72,
+      0.14
+    ]
+  },
+  {
+    "id": "170440",
+    "name": "Khoai tây",
+    "category": "Tinh bột",
+    "prep": "Luộc bỏ vỏ, không muối",
+    "icon": "🥔",
+    "source": "USDA SR Legacy 04/2018 · FDC 170440",
+    "values": [
+      86.0,
+      1.71,
+      20.01,
+      0.1
+    ]
+  },
+  {
+    "id": "169999",
+    "name": "Bắp ngọt",
+    "category": "Tinh bột",
+    "prep": "Luộc không muối",
+    "icon": "🌽",
+    "source": "USDA SR Legacy 04/2018 · FDC 169999",
+    "values": [
+      96.0,
+      3.41,
+      20.98,
+      1.5
+    ]
+  },
+  {
+    "id": "173424",
+    "name": "Trứng gà luộc",
+    "category": "Đạm",
+    "prep": "Luộc chín, bỏ vỏ",
+    "icon": "🥚",
+    "source": "USDA SR Legacy 04/2018 · FDC 173424",
+    "values": [
+      155.0,
+      12.58,
+      1.12,
+      10.61
+    ]
+  },
+  {
+    "id": "173423",
+    "name": "Trứng ốp la",
+    "category": "Đạm",
+    "prep": "Trứng gà chiên",
+    "icon": "🍳",
+    "source": "USDA SR Legacy 04/2018 · FDC 173423",
+    "values": [
+      196.0,
+      13.61,
+      0.83,
+      14.84
+    ]
+  },
+  {
+    "id": "171477",
+    "name": "Ức gà nướng",
+    "category": "Đạm",
+    "prep": "Thịt không da",
+    "icon": "🍗",
+    "source": "USDA SR Legacy 04/2018 · FDC 171477",
+    "values": [
+      165.0,
+      31.02,
+      0.0,
+      3.57
+    ]
+  },
+  {
+    "id": "175168",
+    "name": "Cá hồi nướng",
+    "category": "Đạm",
+    "prep": "Cá Đại Tây Dương nuôi, nướng khô",
+    "icon": "🐟",
+    "source": "USDA SR Legacy 04/2018 · FDC 175168",
+    "values": [
+      206.0,
+      22.1,
+      0.0,
+      12.35
+    ]
+  },
+  {
+    "id": "175180",
+    "name": "Tôm chín",
+    "category": "Đạm",
+    "prep": "Thịt tôm đã nấu",
+    "icon": "🍤",
+    "source": "USDA SR Legacy 04/2018 · FDC 175180",
+    "values": [
+      99.0,
+      23.98,
+      0.2,
+      0.28
+    ]
+  },
+  {
+    "id": "172475",
+    "name": "Đậu hũ",
+    "category": "Đạm",
+    "prep": "Đậu phụ cứng, kết tủa bằng canxi sulfat",
+    "icon": "⬜",
+    "source": "USDA SR Legacy 04/2018 · FDC 172475",
+    "values": [
+      144.0,
+      17.27,
+      2.78,
+      8.72
+    ]
+  },
+  {
+    "id": "171284",
+    "name": "Sữa chua",
+    "category": "Sữa",
+    "prep": "Nguyên kem, không thêm vị",
+    "icon": "🥛",
+    "source": "USDA SR Legacy 04/2018 · FDC 171284",
+    "values": [
+      61.0,
+      3.47,
+      4.66,
+      3.25
+    ]
+  },
+  {
+    "id": "171265",
+    "name": "Sữa tươi",
+    "category": "Sữa",
+    "prep": "3,25% béo, bổ sung vitamin D",
+    "icon": "🥛",
+    "source": "USDA SR Legacy 04/2018 · FDC 171265",
+    "values": [
+      61.0,
+      3.15,
+      4.8,
+      3.25
+    ]
+  },
+  {
+    "id": "170317",
+    "name": "Pizza phô mai",
+    "category": "Món ăn",
+    "prep": "Đế thường, loại đông lạnh đã nướng",
+    "icon": "🍕",
+    "source": "USDA SR Legacy 04/2018 · FDC 170317",
+    "values": [
+      268.0,
+      10.36,
+      29.02,
+      12.28
+    ]
+  },
+  {
+    "id": "173944",
+    "name": "Chuối",
+    "category": "Trái cây",
+    "prep": "Tươi, bỏ vỏ",
+    "icon": "🍌",
+    "source": "USDA SR Legacy 04/2018 · FDC 173944",
+    "values": [
+      89.0,
+      1.09,
+      22.84,
+      0.33
+    ]
+  },
+  {
+    "id": "171688",
+    "name": "Táo",
+    "category": "Trái cây",
+    "prep": "Tươi, cả vỏ",
+    "icon": "🍎",
+    "source": "USDA SR Legacy 04/2018 · FDC 171688",
+    "values": [
+      52.0,
+      0.26,
+      13.81,
+      0.17
+    ]
+  },
+  {
+    "id": "169097",
+    "name": "Cam",
+    "category": "Trái cây",
+    "prep": "Tươi, phần ăn được",
+    "icon": "🍊",
+    "source": "USDA SR Legacy 04/2018 · FDC 169097",
+    "values": [
+      47.0,
+      0.94,
+      11.75,
+      0.12
+    ]
+  },
+  {
+    "id": "171705",
+    "name": "Bơ",
+    "category": "Trái cây",
+    "prep": "Tươi, phần thịt quả",
+    "icon": "🥑",
+    "source": "USDA SR Legacy 04/2018 · FDC 171705",
+    "values": [
+      160.0,
+      2.0,
+      8.53,
+      14.66
+    ]
+  },
+  {
+    "id": "167762",
+    "name": "Dâu tây",
+    "category": "Trái cây",
+    "prep": "Tươi",
+    "icon": "🍓",
+    "source": "USDA SR Legacy 04/2018 · FDC 167762",
+    "values": [
+      32.0,
+      0.67,
+      7.68,
+      0.3
+    ]
+  },
+  {
+    "id": "167765",
+    "name": "Dưa hấu",
+    "category": "Trái cây",
+    "prep": "Tươi",
+    "icon": "🍉",
+    "source": "USDA SR Legacy 04/2018 · FDC 167765",
+    "values": [
+      30.0,
+      0.61,
+      7.55,
+      0.15
+    ]
+  },
+  {
+    "id": "169118",
+    "name": "Lê",
+    "category": "Trái cây",
+    "prep": "Tươi",
+    "icon": "🍐",
+    "source": "USDA SR Legacy 04/2018 · FDC 169118",
+    "values": [
+      57.0,
+      0.36,
+      15.23,
+      0.14
+    ]
+  },
+  {
+    "id": "169124",
+    "name": "Dứa",
+    "category": "Trái cây",
+    "prep": "Thơm, khóm, tươi",
+    "icon": "🍍",
+    "source": "USDA SR Legacy 04/2018 · FDC 169124",
+    "values": [
+      50.0,
+      0.54,
+      13.12,
+      0.12
+    ]
+  },
+  {
+    "id": "169910",
+    "name": "Xoài",
+    "category": "Trái cây",
+    "prep": "Tươi",
+    "icon": "🥭",
+    "source": "USDA SR Legacy 04/2018 · FDC 169910",
+    "values": [
+      60.0,
+      0.82,
+      14.98,
+      0.38
+    ]
+  },
+  {
+    "id": "169926",
+    "name": "Đu đủ",
+    "category": "Trái cây",
+    "prep": "Tươi",
+    "icon": "🍈",
+    "source": "USDA SR Legacy 04/2018 · FDC 169926",
+    "values": [
+      43.0,
+      0.47,
+      10.82,
+      0.26
+    ]
+  },
+  {
+    "id": "174683",
+    "name": "Nho",
+    "category": "Trái cây",
+    "prep": "Nho đỏ hoặc xanh, tươi",
+    "icon": "🍇",
+    "source": "USDA SR Legacy 04/2018 · FDC 174683",
+    "values": [
+      69.0,
+      0.72,
+      18.1,
+      0.16
+    ]
+  },
+  {
+    "id": "168409",
+    "name": "Dưa leo",
+    "category": "Rau củ",
+    "prep": "Dưa chuột tươi cả vỏ",
+    "icon": "🥒",
+    "source": "USDA SR Legacy 04/2018 · FDC 168409",
+    "values": [
+      15.0,
+      0.65,
+      3.63,
+      0.11
+    ]
+  },
+  {
+    "id": "170457",
+    "name": "Cà chua",
+    "category": "Rau củ",
+    "prep": "Chín đỏ, tươi",
+    "icon": "🍅",
+    "source": "USDA SR Legacy 04/2018 · FDC 170457",
+    "values": [
+      18.0,
+      0.88,
+      3.89,
+      0.2
+    ]
+  },
+  {
+    "id": "169986",
+    "name": "Súp lơ trắng",
+    "category": "Rau củ",
+    "prep": "Bông cải trắng, chưa nấu",
+    "icon": "🥦",
+    "source": "USDA SR Legacy 04/2018 · FDC 169986",
+    "values": [
+      25.0,
+      1.92,
+      4.97,
+      0.28
+    ]
+  },
+  {
+    "id": "170379",
+    "name": "Bông cải xanh",
+    "category": "Rau củ",
+    "prep": "Súp lơ xanh, chưa nấu",
+    "icon": "🥦",
+    "source": "USDA SR Legacy 04/2018 · FDC 170379",
+    "values": [
+      34.0,
+      2.82,
+      6.64,
+      0.37
+    ]
+  },
+  {
+    "id": "170393",
+    "name": "Cà rốt",
+    "category": "Rau củ",
+    "prep": "Tươi",
+    "icon": "🥕",
+    "source": "USDA SR Legacy 04/2018 · FDC 170393",
+    "values": [
+      41.0,
+      0.93,
+      9.58,
+      0.24
+    ]
+  },
+  {
+    "id": "170162",
+    "name": "Hạt điều",
+    "category": "Các loại hạt",
+    "prep": "Chưa rang",
+    "icon": "🥜",
+    "source": "USDA SR Legacy 04/2018 · FDC 170162",
+    "values": [
+      553.0,
+      18.22,
+      30.19,
+      43.85
+    ]
+  },
+  {
+    "id": "170567",
+    "name": "Hạnh nhân",
+    "category": "Các loại hạt",
+    "prep": "Nhân hạt",
+    "icon": "🥜",
+    "source": "USDA SR Legacy 04/2018 · FDC 170567",
+    "values": [
+      579.0,
+      21.15,
+      21.55,
+      49.93
+    ]
+  },
+  {
+    "id": "172430",
+    "name": "Đậu phộng",
+    "category": "Các loại hạt",
+    "prep": "Lạc, chưa rang",
+    "icon": "🥜",
+    "source": "USDA SR Legacy 04/2018 · FDC 172430",
+    "values": [
+      567.0,
+      25.8,
+      16.13,
+      49.24
+    ]
+  },
+  {
+    "id": "2707124",
+    "name": "Phở thịt",
+    "category": "Món ăn",
+    "prep": "Phở có thịt và nước dùng, công thức khảo sát",
+    "icon": "🍜",
+    "source": "USDA FNDDS 2021–23 · FDC 2707124",
+    "values": [
+      77.0,
+      5.81,
+      5.6,
+      3.33
+    ]
+  },
+  {
+    "id": "2707125",
+    "name": "Phở không thịt",
+    "category": "Món ăn",
+    "prep": "Có nước dùng",
+    "icon": "🍜",
+    "source": "USDA FNDDS 2021–23 · FDC 2707125",
+    "values": [
+      37.0,
+      1.42,
+      5.9,
+      0.93
+    ]
+  },
+  {
+    "id": "2706437",
+    "name": "Cà ri gà",
+    "category": "Món ăn",
+    "prep": "Không gồm cơm",
+    "icon": "🍛",
+    "source": "USDA FNDDS 2021–23 · FDC 2706437",
+    "values": [
+      107,
+      6.48,
+      6.54,
+      6.48
+    ]
+  },
+  {
+    "id": "2706092",
+    "name": "Gà viên chiên",
+    "category": "Món ăn",
+    "prep": "Chicken nuggets",
+    "icon": "🍗",
+    "source": "USDA FNDDS 2021–23 · FDC 2706092",
+    "values": [
+      307,
+      15.9,
+      14.9,
+      20.4
+    ]
+  },
+  {
+    "id": "2707455",
+    "name": "Súp miso",
+    "category": "Món ăn",
+    "prep": "Súp miso hoặc đậu hũ",
+    "icon": "🍲",
+    "source": "USDA FNDDS 2021–23 · FDC 2707455",
+    "values": [
+      24.0,
+      2.21,
+      2.3,
+      0.85
+    ]
+  },
+  {
+    "id": "2708959",
+    "name": "Sushi",
+    "category": "Món ăn",
+    "prep": "Loại tổng hợp",
+    "icon": "🍣",
+    "source": "USDA FNDDS 2021–23 · FDC 2708959",
+    "values": [
+      94.0,
+      2.92,
+      18.4,
+      0.67
+    ]
+  },
+  {
+    "id": "2708969",
+    "name": "Sushi cá hồi",
+    "category": "Món ăn",
+    "prep": "Cơm với cá hồi",
+    "icon": "🍣",
+    "source": "USDA FNDDS 2021–23 · FDC 2708969",
+    "values": [
+      107,
+      8.92,
+      13.4,
+      1.74
+    ]
+  },
+  {
+    "id": "2709153",
+    "name": "Mì ramen",
+    "category": "Món ăn",
+    "prep": "Loại tổng hợp",
+    "icon": "🍜",
+    "source": "USDA FNDDS 2021–23 · FDC 2709153",
+    "values": [
+      127,
+      7.13,
+      14.0,
+      4.57
+    ]
+  },
+  {
+    "id": "2709160",
+    "name": "Súp hoành thánh",
+    "category": "Món ăn",
+    "prep": "Gồm nước dùng",
+    "icon": "🥟",
+    "source": "USDA FNDDS 2021–23 · FDC 2709160",
+    "values": [
+      33.0,
+      2.39,
+      2.95,
+      1.31
+    ]
+  },
+  {
+    "id": "2708804",
+    "name": "Pad Thái",
+    "category": "Món ăn",
+    "prep": "Mì xào kiểu Thái",
+    "icon": "🍝",
+    "source": "USDA FNDDS 2021–23 · FDC 2708804",
+    "values": [
+      154,
+      8.13,
+      14.4,
+      7.5
+    ]
+  },
+  {
+    "id": "2708708",
+    "name": "Há cảo hấp",
+    "category": "Món ăn",
+    "prep": "Bánh nhân hấp, tham chiếu dumpling",
+    "icon": "🥟",
+    "source": "USDA FNDDS 2021–23 · FDC 2708708",
+    "values": [
+      113,
+      6.9,
+      11.1,
+      4.6
+    ]
+  },
+  {
+    "id": "2709456",
+    "name": "Khoai tây chiên",
+    "category": "Món ăn",
+    "prep": "Loại tổng hợp",
+    "icon": "🍟",
+    "source": "USDA FNDDS 2021–23 · FDC 2709456",
+    "values": [
+      225,
+      2.5,
+      23.2,
+      14.1
+    ]
+  },
+  {
+    "id": "2709830",
+    "name": "Salad Hy Lạp",
+    "category": "Món ăn",
+    "prep": "Chưa thêm sốt",
+    "icon": "🥗",
+    "source": "USDA FNDDS 2021–23 · FDC 2709830",
+    "values": [
+      48.0,
+      2.75,
+      4.35,
+      2.26
+    ]
+  },
+  {
+    "id": "2708304",
+    "name": "Bánh kếp",
+    "category": "Món ăn",
+    "prep": "Pancake không nhân",
+    "icon": "🥞",
+    "source": "USDA FNDDS 2021–23 · FDC 2708304",
+    "values": [
+      282,
+      7.41,
+      35.3,
+      12.1
+    ]
+  },
+  {
+    "id": "2708325",
+    "name": "Bánh waffle",
+    "category": "Món ăn",
+    "prep": "Không nhân",
+    "icon": "🧇",
+    "source": "USDA FNDDS 2021–23 · FDC 2708325",
+    "values": [
+      373,
+      8.7,
+      41.5,
+      18.8
+    ]
+  },
+  {
+    "id": "2707995",
+    "name": "Bánh táo",
+    "category": "Món ăn",
+    "prep": "Apple pie",
+    "icon": "🥧",
+    "source": "USDA FNDDS 2021–23 · FDC 2707995",
+    "values": [
+      296,
+      2.7,
+      37.6,
+      15.3
+    ]
+  },
+  {
+    "id": "2707861",
+    "name": "Bánh phô mai",
+    "category": "Món ăn",
+    "prep": "Cheesecake nguyên bản",
+    "icon": "🍰",
+    "source": "USDA FNDDS 2021–23 · FDC 2707861",
+    "values": [
+      399,
+      5.29,
+      34.8,
+      26.5
+    ]
+  },
+  {
+    "id": "2705702",
+    "name": "Tiramisu",
+    "category": "Món ăn",
+    "prep": "Bánh kem cà phê",
+    "icon": "🍰",
+    "source": "USDA FNDDS 2021–23 · FDC 2705702",
+    "values": [
+      353,
+      5.65,
+      29.4,
+      23.9
+    ]
+  },
+  {
+    "id": "2705630",
+    "name": "Kem vani",
+    "category": "Món ăn",
+    "prep": "Kem sữa vị vani",
+    "icon": "🍨",
+    "source": "USDA FNDDS 2021–23 · FDC 2705630",
+    "values": [
+      207,
+      3.5,
+      23.6,
+      11.0
+    ]
+  },
+  {
+    "id": "2708798",
+    "name": "Mì trộn",
+    "category": "Món ăn",
+    "prep": "Lo mein",
+    "icon": "🍝",
+    "source": "USDA FNDDS 2021–23 · FDC 2708798",
+    "values": [
+      121,
+      4.77,
+      20.2,
+      2.35
+    ]
+  },
+  {
+    "id": "2708730",
+    "name": "Samosa",
+    "category": "Món ăn",
+    "prep": "Bánh chiên nhân mặn",
+    "icon": "🥟",
+    "source": "USDA FNDDS 2021–23 · FDC 2708730",
+    "values": [
+      310,
+      5.14,
+      33.2,
+      17.5
+    ]
+  }
+]

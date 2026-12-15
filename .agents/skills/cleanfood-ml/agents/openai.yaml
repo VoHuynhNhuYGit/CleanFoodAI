@@ -1,0 +1,4 @@
+interface:
+  display_name: "CleanFoodAI · Nhận diện món ăn"
+  short_description: "Kiểm tra dữ liệu, huấn luyện và tích hợp TFLite"
+  default_prompt: "Dùng $cleanfood-ml để thiết kế hợp đồng F02 giữa mô hình TFLite và ứng dụng Flutter."

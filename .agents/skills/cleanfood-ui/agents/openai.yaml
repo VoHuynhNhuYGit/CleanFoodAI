@@ -1,0 +1,4 @@
+interface:
+  display_name: "CleanFoodAI · Giao diện Flutter"
+  short_description: "Thiết kế màn hình tiếng Việt và trạng thái tương tác"
+  default_prompt: "Dùng $cleanfood-ui để thiết kế S07 và S08 khi AI chưa chắc chắn và món thiếu chất béo."

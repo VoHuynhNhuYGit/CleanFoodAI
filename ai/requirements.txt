@@ -1,0 +1,6 @@
+tensorflow==2.17.1
+numpy==1.26.4
+Pillow>=10.4,<13
+scikit-learn>=1.5,<1.8
+flatbuffers>=24.3
+tflite==2.18.0

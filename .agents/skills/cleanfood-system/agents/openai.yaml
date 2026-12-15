@@ -1,0 +1,4 @@
+interface:
+  display_name: "CleanFoodAI · Kiến trúc hệ thống"
+  short_description: "Thiết kế luồng dữ liệu, SQLite, dịch vụ và đồng bộ"
+  default_prompt: "Dùng $cleanfood-system để thiết kế giao dịch lưu bữa ăn offline, xử lý nhấn hai lần và thử lại."

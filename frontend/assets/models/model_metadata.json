@@ -1,0 +1,25 @@
+{
+  "version": "Google AIY Food V1/1",
+  "sha256": "03dd6d9129501f97be00775d9e17b5d9ad13be730149352adb8f4ca953b7a650",
+  "input": {
+    "shape": [
+      1,
+      192,
+      192,
+      3
+    ],
+    "type": 3,
+    "scale": 0.0078125,
+    "zero": 128
+  },
+  "output": {
+    "shape": [
+      1,
+      2024
+    ],
+    "type": 3,
+    "scale": 0.00390625,
+    "zero": 0
+  },
+  "threshold": null
+}
