@@ -1,7 +1,7 @@
 {
   "framework": null,
   "installCommand": "",
-  "buildCommand": "bash scripts/vercel-build.sh",
+  "buildCommand": "if [ ! -f vercel-build.cjs ] || [ ! -f frontend/pubspec.yaml ] || [ ! -f database/pubspec.yaml ]; then pwd; echo 'CleanFoodAI: set Root Directory to the repository root and check deployment files.' >&2; exit 1; fi; node vercel-build.cjs",
   "outputDirectory": "frontend/build/web",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }

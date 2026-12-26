@@ -6,8 +6,10 @@ Bản mặc định chạy Guest. Quy trình dưới đây tách bản thử n�
 
 1. Kết nối kho Git với Vercel. Đặt Root Directory ở gốc kho (`.`) để Flutter đọc được cả `frontend/` và `database/`. Chọn Framework Preset **Other** và dùng cấu hình trong [vercel.json](vercel.json).
 2. Trong Settings → Environment Variables, thêm `FIREBASE_PROJECT_ID`, `FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_SENDER_ID` từ Firebase Web App cho Production. Nếu dùng Preview, cấu hình đủ bốn biến ở đó, ưu tiên dự án Firebase thử nghiệm. Để `FIREBASE_EMULATOR` trống (không khai báo) hoặc đặt `false`. Sau khi đổi biến, tạo deployment mới.
-3. Push mã nguồn cùng model, nhãn, cấu hình tiền xử lý và thư viện `frontend/web/tflite/`. Không commit `frontend/.env`. [Script build](scripts/vercel-build.sh) tải Flutter 3.41.9 khi chưa có SDK, kiểm tra dependency theo lockfile và tạo `frontend/build/web`. Build dừng nếu thiếu cấu hình để tránh phát hành nhầm bản chỉ chạy Guest.
+3. Push mã nguồn cùng model, nhãn, cấu hình tiền xử lý và thư viện Web tương ứng. Không commit `frontend/.env`. [Script build](vercel-build.cjs) tải Flutter 3.41.9 khi chưa có SDK, kiểm tra dependency theo lockfile và tạo `frontend/build/web`. Build dừng nếu thiếu cấu hình để tránh phát hành nhầm bản chỉ chạy Guest.
 4. Chỉ dùng thông tin công khai của Firebase Web App vì các giá trị được biên dịch vào JavaScript. Không truyền khóa service account. Triển khai Firestore Rules, indexes và Functions riêng theo hướng dẫn Firebase bên dưới. Kiểm tra đăng nhập, tải lại trang, đồng bộ và đăng xuất bằng tài khoản thử trên tên miền đã triển khai.
+
+Nếu log vẫn gọi `bash scripts/vercel-build.sh`, kiểm tra mã commit của deployment và tắt Build Command Override cũ trong Vercel. Lệnh hiện tại là `node vercel-build.cjs`. Để thử từ thư mục gốc với Node.js 22, chạy `node --env-file=frontend/.env vercel-build.cjs`.
 
 ## Web
 
