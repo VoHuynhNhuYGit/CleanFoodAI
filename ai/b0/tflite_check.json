@@ -1,0 +1,6 @@
+{
+  "samples": 16,
+  "max_abs_diff": 4.827976226806641e-06,
+  "top1_agreement": 1.0,
+  "size_mb": 16.59
+}

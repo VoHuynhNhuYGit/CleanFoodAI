@@ -26,12 +26,12 @@ data=json.load(zipfile.ZipFile(sys.argv[1]).open('surveyDownload.json'))
 survey={str(x['fdcId']):x for x in next(iter(data.values()))}
 p=(Path(__file__).resolve().parents[1] / 'data/nutrition.json')
 foods=[x for x in json.loads(p.read_text(encoding='utf8')) if len(x['id'])==6]
-mapping={'white rice':'168935'}
+mapping={'pho':'2707124','ca-ri-ga':'2706437'}
 for line in names.splitlines():
     i,name,prep,icon,label=line.split('|')
     nutrients=survey[i]['foodNutrients']
     values={n['nutrient']['id']:n['amount'] for n in nutrients}
-    if label: mapping[label.lower()]=i
+
     foods.append(dict(id=i,name=name,category='Món ăn',prep=prep,icon=icon,source='USDA FNDDS 2021–23 · FDC '+i,values=[values.get(k) for k in [1008,1003,1005,1004]]))
     assert foods[-1]['values'][0] is not None
 p.write_text(json.dumps(foods,ensure_ascii=False,indent=2),encoding='utf8')

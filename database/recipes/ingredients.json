@@ -1,0 +1,492 @@
+{
+  "water": {
+    "id": "173647",
+    "description": "Beverages, water, tap, drinking",
+    "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "turtle": {
+    "id": "167745",
+    "description": "Turtle, green, raw",
+    "values": [
+      89.0,
+      19.8,
+      0.0,
+      0.5
+    ]
+  },
+  "banana": {
+    "id": "173944",
+    "description": "Bananas, raw",
+    "values": [
+      89.0,
+      1.09,
+      22.84,
+      0.33
+    ]
+  },
+  "tofu": {
+    "id": "172476",
+    "description": "Tofu, raw, regular, prepared with calcium sulfate",
+    "values": [
+      76.0,
+      8.08,
+      1.87,
+      4.78
+    ]
+  },
+  "broth": {
+    "id": "172888",
+    "description": "Soup, chicken broth, less/reduced sodium, ready to serve",
+    "values": [
+      7.0,
+      1.36,
+      0.38,
+      0.0
+    ]
+  },
+  "oil": {
+    "id": "171411",
+    "description": "Oil, soybean, salad or cooking",
+    "values": [
+      884.0,
+      0.0,
+      0.0,
+      100.0
+    ]
+  },
+  "wheat": {
+    "id": "168894",
+    "description": "Wheat flour, white, all-purpose, enriched, bleached",
+    "values": [
+      364.0,
+      10.33,
+      76.31,
+      0.98
+    ]
+  },
+  "pork": {
+    "id": "167903",
+    "description": "Pork, fresh, ground, cooked",
+    "values": [
+      297.0,
+      25.69,
+      0.0,
+      20.77
+    ]
+  },
+  "egg": {
+    "id": "173424",
+    "description": "Egg, whole, cooked, hard-boiled",
+    "values": [
+      155.0,
+      12.58,
+      1.12,
+      10.61
+    ]
+  },
+  "rice": {
+    "id": "168878",
+    "description": "Rice, white, long-grain, regular, enriched, cooked",
+    "values": [
+      130.0,
+      2.69,
+      28.17,
+      0.28
+    ]
+  },
+  "flour": {
+    "id": "169714",
+    "description": "Rice flour, white, unenriched",
+    "values": [
+      366.0,
+      5.95,
+      80.13,
+      1.42
+    ]
+  },
+  "shrimp": {
+    "id": "175180",
+    "description": "Crustaceans, shrimp, cooked",
+    "values": [
+      99.0,
+      23.98,
+      0.2,
+      0.28
+    ]
+  },
+  "sugar": {
+    "id": "169655",
+    "description": "Sugars, granulated",
+    "values": [
+      387.0,
+      0.0,
+      99.98,
+      0.0
+    ]
+  },
+  "coconut": {
+    "id": "170172",
+    "description": "Nuts, coconut milk, raw (liquid expressed from grated meat and water)",
+    "values": [
+      230.0,
+      2.29,
+      5.54,
+      23.84
+    ]
+  },
+  "starch": {
+    "id": "169717",
+    "description": "Tapioca, pearl, dry",
+    "values": [
+      358.0,
+      0.19,
+      88.69,
+      0.02
+    ]
+  },
+  "noodle": {
+    "id": "168914",
+    "description": "Rice noodles, cooked",
+    "values": [
+      108.0,
+      1.79,
+      24.01,
+      0.2
+    ]
+  },
+  "sticky": {
+    "id": "169711",
+    "description": "Rice, white, glutinous, unenriched, cooked",
+    "values": [
+      97.0,
+      2.02,
+      21.09,
+      0.19
+    ]
+  },
+  "bean": {
+    "id": "174257",
+    "description": "Mung beans, mature seeds, cooked, boiled, without salt",
+    "values": [
+      105.0,
+      7.02,
+      19.15,
+      0.38
+    ]
+  },
+  "belly": {
+    "id": "167812",
+    "description": "Pork, fresh, belly, raw",
+    "values": [
+      518.0,
+      9.34,
+      0.0,
+      53.01
+    ]
+  },
+  "crab": {
+    "id": "174205",
+    "description": "Crustaceans, crab, blue, cooked, moist heat",
+    "values": [
+      83.0,
+      17.88,
+      0.0,
+      0.74
+    ]
+  },
+  "bread": {
+    "id": "172675",
+    "description": "Bread, french or vienna (includes sourdough)",
+    "values": [
+      272.0,
+      10.75,
+      51.88,
+      2.42
+    ]
+  },
+  "durian": {
+    "id": "168192",
+    "description": "Durian, raw or frozen",
+    "values": [
+      147.0,
+      1.47,
+      27.09,
+      5.33
+    ]
+  },
+  "lotus": {
+    "id": "170149",
+    "description": "Seeds, lotus seeds, dried",
+    "values": [
+      332.0,
+      15.41,
+      64.47,
+      1.97
+    ]
+  },
+  "beef": {
+    "id": "174034",
+    "description": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
+    "values": [
+      256.0,
+      27.73,
+      0.0,
+      15.3
+    ]
+  },
+  "veg": {
+    "id": "169976",
+    "description": "Cabbage, cooked, boiled, drained, without salt",
+    "values": [
+      23.0,
+      1.27,
+      5.51,
+      0.06
+    ]
+  },
+  "onion": {
+    "id": "170000",
+    "description": "Onions, raw",
+    "values": [
+      40.0,
+      1.1,
+      9.34,
+      0.1
+    ]
+  },
+  "peanut": {
+    "id": "173806",
+    "description": "Peanuts, all types, dry-roasted, without salt",
+    "values": [
+      587.0,
+      24.35,
+      21.26,
+      49.66
+    ]
+  },
+  "fish": {
+    "id": "175177",
+    "description": "Fish, tilapia, cooked, dry heat",
+    "values": [
+      128.0,
+      26.15,
+      0.0,
+      2.65
+    ]
+  },
+  "catfish": {
+    "id": "173714",
+    "description": "Fish, catfish, channel, wild, cooked, dry heat",
+    "values": [
+      105.0,
+      18.47,
+      0.0,
+      2.85
+    ]
+  },
+  "tomato": {
+    "id": "170457",
+    "description": "Tomatoes, red, ripe, raw, year round average",
+    "values": [
+      18.0,
+      0.88,
+      3.89,
+      0.2
+    ]
+  },
+  "pumpkin": {
+    "id": "168449",
+    "description": "Pumpkin, cooked, boiled, drained, without salt",
+    "values": [
+      20.0,
+      0.72,
+      4.9,
+      0.07
+    ]
+  },
+  "tamarind": {
+    "id": "167763",
+    "description": "Tamarinds, raw",
+    "values": [
+      239.0,
+      2.8,
+      62.5,
+      0.6
+    ]
+  },
+  "greens": {
+    "id": "169302",
+    "description": "Water convolvulus, cooked, boiled, drained, without salt",
+    "values": [
+      20.0,
+      2.08,
+      3.7,
+      0.24
+    ]
+  },
+  "bitter": {
+    "id": "168394",
+    "description": "Balsam-pear (bitter gourd), pods, cooked, boiled, drained, without salt",
+    "values": [
+      19.0,
+      0.84,
+      4.32,
+      0.18
+    ]
+  },
+  "taro": {
+    "id": "168486",
+    "description": "Taro, cooked, without salt",
+    "values": [
+      142.0,
+      0.52,
+      34.6,
+      0.11
+    ]
+  },
+  "liver": {
+    "id": "167863",
+    "description": "Pork, fresh, variety meats and by-products, liver, cooked, braised",
+    "values": [
+      165.0,
+      26.02,
+      3.76,
+      4.4
+    ]
+  },
+  "duck": {
+    "id": "172411",
+    "description": "Duck, domesticated, meat only, cooked, roasted",
+    "values": [
+      201.0,
+      23.48,
+      0.0,
+      11.2
+    ]
+  },
+  "cracker": {
+    "id": "168107",
+    "description": "Rice cake, cracker (include hain mini rice cakes)",
+    "values": [
+      392.0,
+      7.1,
+      81.1,
+      4.3
+    ]
+  },
+  "chicken": {
+    "id": "171054",
+    "description": "Chicken, broilers or fryers, meat only, cooked, roasted",
+    "values": [
+      190.0,
+      28.93,
+      0.0,
+      7.41
+    ]
+  },
+  "chop": {
+    "id": "167841",
+    "description": "Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, cooked, broiled",
+    "values": [
+      196.0,
+      26.62,
+      0.0,
+      9.14
+    ]
+  },
+  "quail": {
+    "id": "172191",
+    "description": "Egg, quail, whole, fresh, raw",
+    "values": [
+      158.0,
+      13.05,
+      0.41,
+      11.09
+    ]
+  },
+  "herring": {
+    "id": "175116",
+    "description": "Fish, herring, Atlantic, raw",
+    "values": [
+      158.0,
+      17.96,
+      0.0,
+      9.04
+    ]
+  },
+  "squid": {
+    "id": "174223",
+    "description": "Mollusks, squid, mixed species, raw",
+    "values": [
+      92.0,
+      15.58,
+      3.08,
+      1.38
+    ]
+  },
+  "sausage": {
+    "id": "174579",
+    "description": "Sausage, pork and beef, fresh, cooked",
+    "values": [
+      396.0,
+      13.8,
+      2.7,
+      36.25
+    ]
+  },
+  "eel": {
+    "id": "174194",
+    "description": "Fish, eel, mixed species, cooked, dry heat",
+    "values": [
+      236.0,
+      23.65,
+      0.0,
+      14.95
+    ]
+  },
+  "pasta": {
+    "id": "168919",
+    "description": "Noodles, egg, cooked, enriched, with added salt",
+    "values": [
+      138.0,
+      4.54,
+      25.16,
+      2.07
+    ]
+  },
+  "snail": {
+    "id": "167744",
+    "description": "Mollusks, snail, raw",
+    "values": [
+      90.0,
+      16.1,
+      2.0,
+      1.4
+    ]
+  },
+  "dried": {
+    "id": "170604",
+    "description": "Beef, cured, dried",
+    "values": [
+      153.0,
+      31.1,
+      2.76,
+      1.94
+    ]
+  },
+  "eggplant": {
+    "id": "169229",
+    "description": "Eggplant, cooked, boiled, drained, without salt",
+    "values": [
+      35.0,
+      0.83,
+      8.73,
+      0.23
+    ]
+  }
+}

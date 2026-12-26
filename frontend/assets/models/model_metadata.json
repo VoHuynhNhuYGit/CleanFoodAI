@@ -1,25 +1,25 @@
 {
-  "version": "Google AIY Food V1/1",
-  "sha256": "03dd6d9129501f97be00775d9e17b5d9ad13be730149352adb8f4ca953b7a650",
-  "input": {
-    "shape": [
-      1,
-      192,
-      192,
-      3
-    ],
-    "type": 3,
-    "scale": 0.0078125,
-    "zero": 128
-  },
-  "output": {
-    "shape": [
-      1,
-      2024
-    ],
-    "type": 3,
-    "scale": 0.00390625,
-    "zero": 0
-  },
-  "threshold": null
+  "version": "CleanFoodAI B0 v1 full",
+  "sha256": "a26622214cfdfdd5d3213513f798eacff9692777e7824857fff9b63df3f161ce",
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "input_dtype": "float32",
+  "range": [
+    0,
+    255
+  ],
+  "color": "RGB",
+  "orientation": "EXIF",
+  "resize": "center square crop then bilinear",
+  "output_shape": [
+    1,
+    103
+  ],
+  "output": "softmax",
+  "index_base": 0,
+  "mode": "full"
 }

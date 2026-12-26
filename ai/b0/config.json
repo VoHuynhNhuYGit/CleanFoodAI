@@ -1,0 +1,15 @@
+{
+  "dataset": "jeandeanny/vn-food-combined-2026",
+  "revision": "695cc11845502d8af099f3e9a236d379e1a6eb48",
+  "mode": "full",
+  "batch_size": 32,
+  "image_size": 224,
+  "seed": 42,
+  "head_epochs": 8,
+  "fine_epochs": 15,
+  "num_classes": 103,
+  "tf_version": "2.22.0",
+  "head_lr": 0.001,
+  "fine_lr": 1e-05,
+  "unfreeze": "block7+top"
+}

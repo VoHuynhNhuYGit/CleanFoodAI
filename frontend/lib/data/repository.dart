@@ -23,13 +23,13 @@ Future<Database> openJournal({DatabaseFactory? factory, String? path}) async {
     final last = await t.rawQuery(
       "SELECT value FROM metadata WHERE key='seed'",
     );
-    if (last.isNotEmpty && last.first['value'] == 'usda-1') return;
+    if (last.isNotEmpty && last.first['value'] == 'b0-v2') return;
     for (final row in jsonDecode(seed)) {
       await putFood(t, Food.from(row), null);
     }
     await t.insert('metadata', {
       'key': 'seed',
-      'value': 'usda-1',
+      'value': 'b0-v2',
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   });
   return db;
@@ -57,7 +57,13 @@ Future<void> putFood(DatabaseExecutor t, Food f, String? owner) async {
   await t.insert('nutrition_sources', {
     'id': f.id,
     'source': f.source,
-    'method': owner == null ? 'direct' : 'user_entered',
+    'method': owner != null
+        ? 'user_entered'
+        : f.per100[0] == null
+        ? 'unknown'
+        : f.source.startsWith('Ước tính')
+        ? 'estimated'
+        : 'direct',
   }, conflictAlgorithm: ConflictAlgorithm.replace);
   await t.insert('food_nutrients', {
     'food_id': f.id,

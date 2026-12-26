@@ -188,7 +188,7 @@ class Profile extends StatelessWidget {
             c,
             'Về CleanFoodAI',
             const Text(
-              'Scan Food. Know Your Nutrition.\n\nUSDA FoodData Central · SR Legacy 04/2018 và FNDDS 2021–2023. Thành phần thực tế có thể khác tùy nguyên liệu và cách nấu.\n\nGoogle AIY Food V1 · Gợi ý tên món trên thiết bị, có thể nhầm với món ngoài tập. Ảnh không xác định chính xác khối lượng, nguyên liệu hoặc dị ứng.',
+              'Scan Food. Know Your Nutrition.\n\nUSDA FoodData Central · SR Legacy 04/2018 và FNDDS 2021–2023. Thành phần thực tế có thể khác tùy nguyên liệu và cách nấu.\n\nCleanFoodAI B0 v1 · 103 lớp món Việt · Gợi ý tên món trên thiết bị, có thể nhầm với món ngoài tập. Ảnh không xác định chính xác khối lượng, nguyên liệu hoặc dị ứng.',
             ),
           ),
         ),

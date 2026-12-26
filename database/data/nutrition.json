@@ -796,5 +796,1419 @@
       33.2,
       17.5
     ]
+  },
+  {
+    "id": "9900000",
+    "name": "Ba ba nấu chuối đậu",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 000 · USDA SR Legacy",
+    "values": [
+      97.53,
+      8.71,
+      4.95,
+      4.96
+    ]
+  },
+  {
+    "id": "9900001",
+    "name": "Bánh bao",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 001 · USDA SR Legacy",
+    "values": [
+      223.72,
+      10.53,
+      30.82,
+      5.97
+    ]
+  },
+  {
+    "id": "9900002",
+    "name": "Bánh bèo",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 002 · USDA SR Legacy",
+    "values": [
+      157.04,
+      4.66,
+      24.06,
+      4.46
+    ]
+  },
+  {
+    "id": "9900003",
+    "name": "Bánh bò",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 003 · USDA SR Legacy",
+    "values": [
+      224.73,
+      2.54,
+      46.11,
+      3.4
+    ]
+  },
+  {
+    "id": "9900004",
+    "name": "Bánh bột lọc",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 004 · USDA SR Legacy",
+    "values": [
+      195.61,
+      4.78,
+      32.84,
+      4.9
+    ]
+  },
+  {
+    "id": "9900005",
+    "name": "Bánh căn",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 005 · USDA SR Legacy",
+    "values": [
+      195.42,
+      4.67,
+      25.89,
+      7.79
+    ]
+  },
+  {
+    "id": "9900006",
+    "name": "Bánh canh",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 006 · USDA SR Legacy",
+    "values": [
+      81.66,
+      5.78,
+      8.36,
+      2.58
+    ]
+  },
+  {
+    "id": "9900007",
+    "name": "Bánh chưng",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 007 · USDA SR Legacy",
+    "values": [
+      182.4,
+      4.23,
+      16.58,
+      10.78
+    ]
+  },
+  {
+    "id": "9900008",
+    "name": "Bánh cống",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 008 · USDA SR Legacy",
+    "values": [
+      225.83,
+      5.72,
+      26.94,
+      10.52
+    ]
+  },
+  {
+    "id": "9900009",
+    "name": "Bánh cuốn",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 009 · USDA SR Legacy",
+    "values": [
+      178.66,
+      6.11,
+      19.7,
+      8.08
+    ]
+  },
+  {
+    "id": "9900010",
+    "name": "Bánh đa cua",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 010 · USDA SR Legacy",
+    "values": [
+      73.72,
+      3.39,
+      7.73,
+      3.17
+    ]
+  },
+  {
+    "id": "9900011",
+    "name": "Bánh da lợn",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 011 · USDA SR Legacy",
+    "values": [
+      225.05,
+      1.75,
+      45.44,
+      4.6
+    ]
+  },
+  {
+    "id": "9900012",
+    "name": "Bánh đúc",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 012 · USDA SR Legacy",
+    "values": [
+      126.72,
+      2.95,
+      21.31,
+      3.33
+    ]
+  },
+  {
+    "id": "9900013",
+    "name": "Bánh gai",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 013 · USDA SR Legacy",
+    "values": [
+      234.55,
+      3.68,
+      49.71,
+      2.47
+    ]
+  },
+  {
+    "id": "9900014",
+    "name": "Bánh giầy",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 014 · USDA SR Legacy",
+    "values": [
+      190.32,
+      3.09,
+      41.67,
+      0.74
+    ]
+  },
+  {
+    "id": "9900015",
+    "name": "Bánh giò",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 015 · USDA SR Legacy",
+    "values": [
+      184.31,
+      6.83,
+      18.99,
+      8.69
+    ]
+  },
+  {
+    "id": "9900016",
+    "name": "Bánh hỏi",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 016 · USDA SR Legacy",
+    "values": [
+      137.68,
+      1.7,
+      22.76,
+      4.19
+    ]
+  },
+  {
+    "id": "9900017",
+    "name": "Bánh khọt",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 017 · USDA SR Legacy",
+    "values": [
+      221.82,
+      5.72,
+      22.33,
+      12.29
+    ]
+  },
+  {
+    "id": "9900018",
+    "name": "Bánh lá",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 018 · USDA SR Legacy",
+    "values": [
+      135.45,
+      5.85,
+      21.65,
+      2.48
+    ]
+  },
+  {
+    "id": "9900019",
+    "name": "Bánh mì",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 019 · USDA SR Legacy",
+    "values": [
+      290.16,
+      12.96,
+      27.86,
+      14.1
+    ]
+  },
+  {
+    "id": "9900020",
+    "name": "Bánh mì chảo",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 020 · USDA SR Legacy",
+    "values": [
+      246.3,
+      11.91,
+      17.55,
+      14.2
+    ]
+  },
+  {
+    "id": "9900021",
+    "name": "Bánh pía",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 021 · USDA SR Legacy",
+    "values": [
+      324.12,
+      4.72,
+      47.78,
+      13.17
+    ]
+  },
+  {
+    "id": "9900022",
+    "name": "Bánh tai heo",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 022 · USDA SR Legacy",
+    "values": [
+      395.1,
+      6.38,
+      57.77,
+      15.36
+    ]
+  },
+  {
+    "id": "9900023",
+    "name": "Bánh tét",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 023 · USDA SR Legacy",
+    "values": [
+      173.98,
+      4.09,
+      17.0,
+      9.73
+    ]
+  },
+  {
+    "id": "9900024",
+    "name": "Bánh tiêu",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 024 · USDA SR Legacy",
+    "values": [
+      339.95,
+      4.96,
+      49.63,
+      13.47
+    ]
+  },
+  {
+    "id": "9900025",
+    "name": "Bánh tôm Hồ Tây",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 025 · USDA SR Legacy",
+    "values": [
+      258.8,
+      9.16,
+      25.23,
+      13.39
+    ]
+  },
+  {
+    "id": "9900026",
+    "name": "Bánh tráng nướng",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 026 · USDA SR Legacy",
+    "values": [
+      259.38,
+      9.16,
+      22.09,
+      14.57
+    ]
+  },
+  {
+    "id": "9900027",
+    "name": "Bánh trôi nước",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 027 · USDA SR Legacy",
+    "values": [
+      164.67,
+      2.72,
+      37.31,
+      0.45
+    ]
+  },
+  {
+    "id": "9900028",
+    "name": "Bánh trung thu",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 028 · USDA SR Legacy",
+    "values": [
+      399.38,
+      6.26,
+      60.0,
+      15.44
+    ]
+  },
+  {
+    "id": "9900029",
+    "name": "Bánh ú",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 029 · USDA SR Legacy",
+    "values": [
+      128.44,
+      6.47,
+      17.58,
+      3.31
+    ]
+  },
+  {
+    "id": "9900030",
+    "name": "Bánh xèo",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 030 · USDA SR Legacy",
+    "values": [
+      220.7,
+      7.28,
+      19.41,
+      12.75
+    ]
+  },
+  {
+    "id": "9900031",
+    "name": "Bò kho",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 031 · USDA SR Legacy",
+    "values": [
+      134.07,
+      10.47,
+      1.59,
+      9.38
+    ]
+  },
+  {
+    "id": "9900032",
+    "name": "Bò lá lốt",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 032 · USDA SR Legacy",
+    "values": [
+      283.2,
+      22.74,
+      2.18,
+      20.33
+    ]
+  },
+  {
+    "id": "9900033",
+    "name": "Bò lúc lắc",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 033 · USDA SR Legacy",
+    "values": [
+      237.06,
+      18.31,
+      2.02,
+      16.98
+    ]
+  },
+  {
+    "id": "9900034",
+    "name": "Bò né",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 034 · USDA SR Legacy",
+    "values": [
+      272.1,
+      16.92,
+      11.28,
+      17.4
+    ]
+  },
+  {
+    "id": "9900035",
+    "name": "Bò nướng lá lốt",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 035 · USDA SR Legacy",
+    "values": [
+      275.17,
+      22.26,
+      2.04,
+      19.68
+    ]
+  },
+  {
+    "id": "9900036",
+    "name": "Bún bò Huế",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 036 · USDA SR Legacy",
+    "values": [
+      111.93,
+      6.88,
+      7.96,
+      5.61
+    ]
+  },
+  {
+    "id": "9900037",
+    "name": "Bún chả",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 037 · USDA SR Legacy",
+    "values": [
+      140.4,
+      7.79,
+      14.49,
+      5.49
+    ]
+  },
+  {
+    "id": "9900038",
+    "name": "Bún chả cá",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 038 · USDA SR Legacy",
+    "values": [
+      97.98,
+      5.62,
+      8.65,
+      4.54
+    ]
+  },
+  {
+    "id": "9900039",
+    "name": "Bún đậu mắm tôm",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 039 · USDA SR Legacy",
+    "values": [
+      173.77,
+      6.54,
+      9.83,
+      12.23
+    ]
+  },
+  {
+    "id": "9900040",
+    "name": "Bún mắm",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 040 · USDA SR Legacy",
+    "values": [
+      79.12,
+      7.51,
+      8.32,
+      1.65
+    ]
+  },
+  {
+    "id": "9900041",
+    "name": "Bún riêu",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 041 · USDA SR Legacy",
+    "values": [
+      78.73,
+      3.35,
+      8.46,
+      3.49
+    ]
+  },
+  {
+    "id": "9900042",
+    "name": "Bún thịt nướng",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 042 · USDA SR Legacy",
+    "values": [
+      175.68,
+      8.81,
+      15.47,
+      8.86
+    ]
+  },
+  {
+    "id": "9900043",
+    "name": "Cá kho tộ",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 043 · USDA SR Legacy",
+    "values": [
+      138.38,
+      14.06,
+      6.06,
+      6.14
+    ]
+  },
+  {
+    "id": "9900044",
+    "name": "Cá lóc nướng",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 044 · USDA SR Legacy",
+    "values": [
+      128.0,
+      26.15,
+      0.0,
+      2.65
+    ]
+  },
+  {
+    "id": "9900045",
+    "name": "Cà muối xổi",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 045 · USDA SR Legacy",
+    "values": [
+      45.56,
+      0.81,
+      11.47,
+      0.22
+    ]
+  },
+  {
+    "id": "9900047",
+    "name": "Cá sốt cà chua",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 047 · USDA SR Legacy",
+    "values": [
+      150.12,
+      17.24,
+      1.09,
+      8.78
+    ]
+  },
+  {
+    "id": "9900048",
+    "name": "Canh bí đỏ",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 048 · USDA SR Legacy",
+    "values": [
+      35.14,
+      3.06,
+      2.07,
+      1.69
+    ]
+  },
+  {
+    "id": "9900049",
+    "name": "Canh chua",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 049 · USDA SR Legacy",
+    "values": [
+      47.8,
+      5.26,
+      6.16,
+      0.47
+    ]
+  },
+  {
+    "id": "9900050",
+    "name": "Canh cua",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 050 · USDA SR Legacy",
+    "values": [
+      17.59,
+      3.18,
+      1.11,
+      0.13
+    ]
+  },
+  {
+    "id": "9900051",
+    "name": "Canh khổ qua",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 051 · USDA SR Legacy",
+    "values": [
+      51.68,
+      4.59,
+      1.67,
+      2.97
+    ]
+  },
+  {
+    "id": "9900052",
+    "name": "Canh khoai tím",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 052 · USDA SR Legacy",
+    "values": [
+      59.34,
+      2.66,
+      12.0,
+      0.06
+    ]
+  },
+  {
+    "id": "9900053",
+    "name": "Cao lầu",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 053 · USDA SR Legacy",
+    "values": [
+      147.29,
+      6.52,
+      12.16,
+      7.93
+    ]
+  },
+  {
+    "id": "9900054",
+    "name": "Chả cá Lã Vọng",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 054 · USDA SR Legacy",
+    "values": [
+      228.88,
+      20.13,
+      2.92,
+      15.81
+    ]
+  },
+  {
+    "id": "9900055",
+    "name": "Chả cốm",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 055 · USDA SR Legacy",
+    "values": [
+      278.21,
+      17.18,
+      5.06,
+      20.55
+    ]
+  },
+  {
+    "id": "9900056",
+    "name": "Chả lụi",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 056 · USDA SR Legacy",
+    "values": [
+      268.31,
+      12.17,
+      19.27,
+      15.58
+    ]
+  },
+  {
+    "id": "9900057",
+    "name": "Cháo lòng",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 057 · USDA SR Legacy",
+    "values": [
+      69.81,
+      5.59,
+      7.05,
+      1.91
+    ]
+  },
+  {
+    "id": "9900058",
+    "name": "Cháo vịt",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 058 · USDA SR Legacy",
+    "values": [
+      68.79,
+      5.23,
+      7.27,
+      1.86
+    ]
+  },
+  {
+    "id": "9900059",
+    "name": "Cơm cháy chà bông",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 059 · USDA SR Legacy",
+    "values": [
+      424.63,
+      9.14,
+      59.51,
+      17.0
+    ]
+  },
+  {
+    "id": "9900060",
+    "name": "Cơm chiên",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 060 · USDA SR Legacy",
+    "values": [
+      182.62,
+      3.52,
+      20.4,
+      9.48
+    ]
+  },
+  {
+    "id": "9900061",
+    "name": "Cơm gà xối mỡ",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 061 · USDA SR Legacy",
+    "values": [
+      204.17,
+      10.8,
+      15.77,
+      10.53
+    ]
+  },
+  {
+    "id": "9900062",
+    "name": "Cơm lam",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 062 · USDA SR Legacy",
+    "values": [
+      97.0,
+      2.02,
+      21.09,
+      0.19
+    ]
+  },
+  {
+    "id": "9900063",
+    "name": "Cơm rang dưa bò",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 063 · USDA SR Legacy",
+    "values": [
+      192.63,
+      6.24,
+      17.63,
+      10.62
+    ]
+  },
+  {
+    "id": "9900064",
+    "name": "Cơm tấm",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 064 · USDA SR Legacy",
+    "values": [
+      172.74,
+      9.47,
+      15.94,
+      7.5
+    ]
+  },
+  {
+    "id": "9900065",
+    "name": "Cua hấp bia",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 065 · USDA SR Legacy",
+    "values": [
+      83.0,
+      17.88,
+      0.0,
+      0.74
+    ]
+  },
+  {
+    "id": "9900066",
+    "name": "Cút lộn xào me",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 066 · USDA SR Legacy",
+    "values": [
+      200.89,
+      8.37,
+      15.5,
+      11.94
+    ]
+  },
+  {
+    "id": "9900067",
+    "name": "Gà chiên nước mắm",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 067 · USDA SR Legacy",
+    "values": [
+      259.89,
+      21.99,
+      7.0,
+      15.63
+    ]
+  },
+  {
+    "id": "9900068",
+    "name": "Gà hấp lá chanh",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 068 · USDA SR Legacy",
+    "values": [
+      190.0,
+      28.93,
+      0.0,
+      7.41
+    ]
+  },
+  {
+    "id": "9900069",
+    "name": "Gỏi cá trích",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 069 · USDA SR Legacy",
+    "values": [
+      194.66,
+      12.31,
+      4.88,
+      14.5
+    ]
+  },
+  {
+    "id": "9900070",
+    "name": "Gỏi cuốn",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 070 · USDA SR Legacy",
+    "values": [
+      125.99,
+      8.36,
+      16.55,
+      2.77
+    ]
+  },
+  {
+    "id": "9900071",
+    "name": "Hủ tiếu",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 071 · USDA SR Legacy",
+    "values": [
+      78.36,
+      5.74,
+      8.54,
+      2.17
+    ]
+  },
+  {
+    "id": "9900072",
+    "name": "Khâu nhục",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 072 · USDA SR Legacy",
+    "values": [
+      323.89,
+      6.0,
+      4.43,
+      31.29
+    ]
+  },
+  {
+    "id": "9900073",
+    "name": "Khô mực nướng",
+    "category": "Món Việt",
+    "prep": "Tham khảo mực khô trước nướng",
+    "icon": "🍲",
+    "source": "Monkey · Bảng thành phần dinh dưỡng thực phẩm",
+    "values": [
+      291,
+      60.1,
+      2.5,
+      4.5
+    ]
+  },
+  {
+    "id": "9900074",
+    "name": "Kho quẹt",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 074 · USDA SR Legacy",
+    "values": [
+      246.77,
+      6.5,
+      12.19,
+      19.29
+    ]
+  },
+  {
+    "id": "9900075",
+    "name": "Lạp xưởng",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 075 · USDA SR Legacy",
+    "values": [
+      395.1,
+      12.42,
+      12.43,
+      32.62
+    ]
+  },
+  {
+    "id": "9900076",
+    "name": "Lươn om chuối đậu",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 076 · USDA SR Legacy",
+    "values": [
+      141.29,
+      9.4,
+      4.73,
+      9.56
+    ]
+  },
+  {
+    "id": "9900077",
+    "name": "Lươn xào sả ớt",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 077 · USDA SR Legacy",
+    "values": [
+      255.13,
+      16.76,
+      4.77,
+      18.48
+    ]
+  },
+  {
+    "id": "9900078",
+    "name": "Mắm chưng",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 078 · USDA SR Legacy",
+    "values": [
+      166.1,
+      19.11,
+      1.52,
+      9.0
+    ]
+  },
+  {
+    "id": "9900079",
+    "name": "Mắm tép chưng thịt",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 079 · USDA SR Legacy",
+    "values": [
+      319.55,
+      21.61,
+      8.02,
+      21.99
+    ]
+  },
+  {
+    "id": "9900080",
+    "name": "Mì Quảng",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 080 · USDA SR Legacy",
+    "values": [
+      144.1,
+      7.53,
+      10.58,
+      8.05
+    ]
+  },
+  {
+    "id": "9900081",
+    "name": "Mì xào giòn",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 081 · USDA SR Legacy",
+    "values": [
+      206.67,
+      7.44,
+      12.22,
+      14.46
+    ]
+  },
+  {
+    "id": "9900082",
+    "name": "Mực nhồi thịt",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 082 · USDA SR Legacy",
+    "values": [
+      182.03,
+      16.64,
+      2.63,
+      11.21
+    ]
+  },
+  {
+    "id": "9900083",
+    "name": "Nậm pịa",
+    "category": "Món Việt",
+    "prep": "Chưa xác minh dinh dưỡng",
+    "icon": "🍲",
+    "source": "Chưa có số liệu · Hãy thêm món cá nhân",
+    "values": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "id": "9900084",
+    "name": "Nem chua",
+    "category": "Món Việt",
+    "prep": "Tham khảo trên 100 g phần ăn được",
+    "icon": "🍲",
+    "source": "Monkey · Bảng thành phần dinh dưỡng thực phẩm",
+    "values": [
+      137,
+      21.7,
+      4.3,
+      3.7
+    ]
+  },
+  {
+    "id": "9900085",
+    "name": "Nem nướng Nha Trang",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 085 · USDA SR Legacy",
+    "values": [
+      274.77,
+      19.88,
+      11.81,
+      15.87
+    ]
+  },
+  {
+    "id": "9900086",
+    "name": "Nui xào",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 086 · USDA SR Legacy",
+    "values": [
+      199.84,
+      6.96,
+      15.19,
+      12.47
+    ]
+  },
+  {
+    "id": "9900087",
+    "name": "Ốc bươu hấp",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 087 · USDA SR Legacy",
+    "values": [
+      90.0,
+      16.1,
+      2.0,
+      1.4
+    ]
+  },
+  {
+    "id": "9900088",
+    "name": "Ốc hương xào",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 088 · USDA SR Legacy",
+    "values": [
+      166.37,
+      12.97,
+      5.35,
+      10.13
+    ]
+  },
+  {
+    "id": "9900089",
+    "name": "Ốc len xào dừa",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 089 · USDA SR Legacy",
+    "values": [
+      193.38,
+      9.54,
+      7.13,
+      14.58
+    ]
+  },
+  {
+    "id": "9900091",
+    "name": "Rau muống xào",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 091 · USDA SR Legacy",
+    "values": [
+      89.52,
+      1.89,
+      3.52,
+      8.22
+    ]
+  },
+  {
+    "id": "9900092",
+    "name": "Súp cua",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 092 · USDA SR Legacy",
+    "values": [
+      49.23,
+      4.57,
+      4.82,
+      1.16
+    ]
+  },
+  {
+    "id": "9900093",
+    "name": "Tàu hũ nhồi thịt",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 093 · USDA SR Legacy",
+    "values": [
+      164.87,
+      10.35,
+      1.69,
+      13.35
+    ]
+  },
+  {
+    "id": "9900094",
+    "name": "Tàu hũ non",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 094 · USDA SR Legacy",
+    "values": [
+      76.0,
+      8.08,
+      1.87,
+      4.78
+    ]
+  },
+  {
+    "id": "9900095",
+    "name": "Thịt đông",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 095 · USDA SR Legacy",
+    "values": [
+      149.1,
+      13.28,
+      0.19,
+      10.18
+    ]
+  },
+  {
+    "id": "9900096",
+    "name": "Thịt kho tàu",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 096 · USDA SR Legacy",
+    "values": [
+      253.49,
+      13.1,
+      5.29,
+      19.62
+    ]
+  },
+  {
+    "id": "9900097",
+    "name": "Thịt trâu gác bếp",
+    "category": "Món Việt",
+    "prep": "Chưa xác minh dinh dưỡng",
+    "icon": "🍲",
+    "source": "Chưa có số liệu · Hãy thêm món cá nhân",
+    "values": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "id": "9900098",
+    "name": "Tiết canh",
+    "category": "Món Việt",
+    "prep": "Chưa xác minh dinh dưỡng",
+    "icon": "🍲",
+    "source": "Chưa có số liệu · Hãy thêm món cá nhân",
+    "values": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "id": "9900099",
+    "name": "Trứng vịt lộn",
+    "category": "Món Việt",
+    "prep": "Tham khảo trên 100 g phần ăn được",
+    "icon": "🍲",
+    "source": "Monkey · Bảng thành phần dinh dưỡng thực phẩm",
+    "values": [
+      182,
+      13.6,
+      4,
+      12.4
+    ]
+  },
+  {
+    "id": "9900100",
+    "name": "Xôi gấc",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 100 · USDA SR Legacy",
+    "values": [
+      137.73,
+      1.87,
+      26.48,
+      2.77
+    ]
+  },
+  {
+    "id": "9900101",
+    "name": "Xôi nếp than",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 101 · USDA SR Legacy",
+    "values": [
+      147.04,
+      1.89,
+      25.39,
+      4.43
+    ]
+  },
+  {
+    "id": "9900102",
+    "name": "Xôi xéo",
+    "category": "Món Việt",
+    "prep": "Ước tính theo nguyên liệu mẫu, có thể khác khẩu phần thực tế.",
+    "icon": "🍲",
+    "source": "Ước tính · Công thức mẫu B0 102 · USDA SR Legacy",
+    "values": [
+      134.94,
+      2.77,
+      19.1,
+      5.21
+    ]
   }
 ]

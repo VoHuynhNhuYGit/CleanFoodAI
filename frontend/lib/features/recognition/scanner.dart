@@ -307,6 +307,9 @@ class _ScannerState extends State<Scanner> with WidgetsBindingObserver {
             title: Text(p.name),
             subtitle: p.foodId == null
                 ? const Text('Cần chọn nguồn dinh dưỡng')
+                : widget.m.j.byId(p.foodId)?.source.startsWith('Ước tính') ==
+                      true
+                ? const Text('Dinh dưỡng ước tính theo công thức mẫu')
                 : null,
             trailing: Text('${fmt(p.score * 100)}%'),
             onTap: () => setState(() => choice = i),
@@ -322,6 +325,20 @@ class _ScannerState extends State<Scanner> with WidgetsBindingObserver {
                 : 'Xác nhận món',
           ),
         ),
+        if (choice != null && list[choice!].foodId == null)
+          TextButton(
+            onPressed: busy
+                ? null
+                : () async {
+                    final food = await customFood(
+                      context,
+                      widget.m,
+                      list[choice!].name,
+                    );
+                    if (mounted && food != null) await choose(food);
+                  },
+            child: const Text('Tạo món này và nhập dinh dưỡng'),
+          ),
       ],
       gap(),
       TextButton.icon(
