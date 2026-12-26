@@ -2,6 +2,13 @@
 
 Bản mặc định chạy Guest. Quy trình dưới đây tách bản thử nội bộ khỏi bản kết nối dự án thật. Chưa phát hành store, chưa triển khai Firebase từ workspace này. Xem [SETUP](SETUP.md) để chuẩn bị SDK và chạy kiểm thử.
 
+## Flutter Web trên Vercel
+
+1. Kết nối kho Git với Vercel. Đặt Root Directory ở gốc kho (`.`) để Flutter đọc được cả `frontend/` và `database/`. Chọn Framework Preset **Other** và dùng cấu hình trong [vercel.json](vercel.json).
+2. Trong Settings → Environment Variables, thêm `FIREBASE_PROJECT_ID`, `FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_SENDER_ID` từ Firebase Web App cho Production. Nếu dùng Preview, cấu hình đủ bốn biến ở đó, ưu tiên dự án Firebase thử nghiệm. Để `FIREBASE_EMULATOR` trống (không khai báo) hoặc đặt `false`. Sau khi đổi biến, tạo deployment mới.
+3. Push mã nguồn cùng model, nhãn, cấu hình tiền xử lý và thư viện `frontend/web/tflite/`. Không commit `frontend/.env`. [Script build](scripts/vercel-build.sh) tải Flutter 3.41.9 khi chưa có SDK, kiểm tra dependency theo lockfile và tạo `frontend/build/web`. Build dừng nếu thiếu cấu hình để tránh phát hành nhầm bản chỉ chạy Guest.
+4. Chỉ dùng thông tin công khai của Firebase Web App vì các giá trị được biên dịch vào JavaScript. Không truyền khóa service account. Triển khai Firestore Rules, indexes và Functions riêng theo hướng dẫn Firebase bên dưới. Kiểm tra đăng nhập, tải lại trang, đồng bộ và đăng xuất bằng tài khoản thử trên tên miền đã triển khai.
+
 ## Web
 
 Bắt đầu tại thư mục gốc với Flutter trong PATH. Cài đặt phụ thuộc theo [SETUP](SETUP.md).
