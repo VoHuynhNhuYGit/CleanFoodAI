@@ -43,17 +43,17 @@ Widget panel(
   List<Widget> kids, {
   Color? color,
   double pad = 20,
-}) => Container(
-  width: double.infinity,
-  padding: EdgeInsets.all(pad),
-  decoration: BoxDecoration(
-    color: color ?? Theme.of(c).colorScheme.surface,
-    borderRadius: BorderRadius.circular(22),
-  ),
-  child: Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    mainAxisSize: MainAxisSize.min,
-    children: kids,
+}) => Material(
+  color: color ?? Theme.of(c).colorScheme.surface,
+  borderRadius: BorderRadius.circular(22),
+  child: Container(
+    width: double.infinity,
+    padding: EdgeInsets.all(pad),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: kids,
+    ),
   ),
 );
 Widget heading(String text, {Widget? action}) => Row(

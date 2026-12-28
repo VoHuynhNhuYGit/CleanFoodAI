@@ -1,0 +1,16 @@
+{
+  "mode": "full",
+  "n_test": 6064,
+  "num_outputs": 103,
+  "selected": {
+    "stage": "fine",
+    "best_epoch": 15,
+    "val_macro_f1": 0.7682486772537231
+  },
+  "accuracy": 0.7704485488126649,
+  "top3_accuracy": 0.9036939313984169,
+  "macro_precision": 0.8101069529120541,
+  "macro_recall": 0.7216089551199952,
+  "macro_f1": 0.7504925137545368,
+  "loss": 0.8646391034126282
+}

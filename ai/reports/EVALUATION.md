@@ -1,8 +1,10 @@
+> Báo cáo lịch sử AIY. Bản B0 xem [B0.md](../../B0.md).
+
 # Nhận diện và dữ liệu tham chiếu · 15/12/2026
 
 ## Model dùng trong bản thử
 
-Sử dụng [Google AIY Food V1, phiên bản 1](https://www.kaggle.com/models/google/aiy/tfLite/vision-classifier-food-v1/1) có sẵn theo [Apache 2.0](../../frontend/assets/models/LICENSE-AIY.txt). Tệp TFLite gốc được đổi tên thành `frontend/assets/models/food_model.tflite`. Tệp nhãn trích từ metadata nhúng. Xem [thông số đọc từ model](../../frontend/assets/models/model_metadata.json) và [script kiểm tra](../prepare_model.py).
+Sử dụng [Google AIY Food V1, phiên bản 1](https://www.kaggle.com/models/google/aiy/tfLite/vision-classifier-food-v1/1) có sẵn theo [Apache 2.0](../../frontend/assets/models/LICENSE-AIY.txt). Tệp TFLite gốc được đổi tên thành `frontend/assets/models/food_model.tflite`. Tệp nhãn trích từ metadata nhúng. Xem [thông số đọc từ model](../../frontend/assets/models/model_metadata.json) và [script kiểm tra](../legacy_aiy.py).
 
 | Thuộc tính | Giá trị |
 | --- | --- |

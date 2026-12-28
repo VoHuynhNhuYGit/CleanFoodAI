@@ -1,0 +1,594 @@
+{
+  "baba-nau-chuoi-dau": {
+    "turtle": 35,
+    "banana": 20,
+    "tofu": 15,
+    "broth": 26,
+    "oil": 4
+  },
+  "banh-bao": {
+    "wheat": 35,
+    "pork": 22,
+    "egg": 10,
+    "sugar": 4,
+    "water": 29
+  },
+  "banh-beo": {
+    "flour": 30,
+    "shrimp": 12,
+    "oil": 4,
+    "water": 54
+  },
+  "banh-bo": {
+    "flour": 38,
+    "sugar": 15,
+    "coconut": 12,
+    "water": 35
+  },
+  "banh-bot-loc": {
+    "starch": 37,
+    "pork": 9,
+    "shrimp": 10,
+    "oil": 3,
+    "water": 41
+  },
+  "banh-can": {
+    "flour": 32,
+    "egg": 22,
+    "oil": 5,
+    "water": 41
+  },
+  "banh-canh": {
+    "noodle": 34,
+    "pork": 12,
+    "shrimp": 6,
+    "broth": 48
+  },
+  "banh-chung": {
+    "sticky": 65,
+    "bean": 15,
+    "belly": 20
+  },
+  "banh-cong": {
+    "flour": 30,
+    "bean": 15,
+    "shrimp": 12,
+    "oil": 10,
+    "water": 33
+  },
+  "banh-cuon": {
+    "flour": 24,
+    "pork": 18,
+    "onion": 5,
+    "oil": 4,
+    "water": 49
+  },
+  "banh-da-cua": {
+    "noodle": 30,
+    "crab": 12,
+    "tomato": 9,
+    "broth": 46,
+    "oil": 3
+  },
+  "banh-da-lon": {
+    "starch": 27,
+    "bean": 18,
+    "sugar": 17,
+    "coconut": 19,
+    "water": 19
+  },
+  "banh-duc": {
+    "flour": 25,
+    "peanut": 6,
+    "water": 69
+  },
+  "banh-gai": {
+    "flour": 34,
+    "bean": 21,
+    "sugar": 18,
+    "coconut": 8,
+    "water": 19
+  },
+  "banh-giay": {
+    "flour": 52,
+    "water": 48
+  },
+  "banh-gio": {
+    "flour": 23,
+    "pork": 21,
+    "onion": 6,
+    "oil": 4,
+    "water": 46
+  },
+  "banh-hoi": {
+    "noodle": 94,
+    "oil": 4,
+    "onion": 2
+  },
+  "banh-khot": {
+    "flour": 27,
+    "shrimp": 16,
+    "coconut": 12,
+    "oil": 9,
+    "water": 36
+  },
+  "banh-la": {
+    "flour": 27,
+    "pork": 10,
+    "shrimp": 7,
+    "water": 56
+  },
+  "banh-mi": {
+    "bread": 52,
+    "pork": 22,
+    "veg": 12,
+    "liver": 6,
+    "oil": 8
+  },
+  "banh-mi-chao": {
+    "bread": 32,
+    "egg": 22,
+    "beef": 20,
+    "tomato": 18,
+    "oil": 8
+  },
+  "banh-pia": {
+    "wheat": 30,
+    "bean": 20,
+    "durian": 15,
+    "sugar": 17,
+    "oil": 12,
+    "water": 6
+  },
+  "banh-tai-heo": {
+    "wheat": 52,
+    "sugar": 18,
+    "oil": 14,
+    "egg": 8,
+    "water": 8
+  },
+  "banh-tet": {
+    "sticky": 67,
+    "bean": 15,
+    "belly": 18
+  },
+  "banh-tieu": {
+    "wheat": 48,
+    "sugar": 13,
+    "oil": 13,
+    "water": 26
+  },
+  "banh-tom-ho-tay": {
+    "wheat": 33,
+    "shrimp": 24,
+    "oil": 13,
+    "water": 30
+  },
+  "banh-trang-nuong": {
+    "flour": 26,
+    "egg": 29,
+    "pork": 15,
+    "onion": 10,
+    "oil": 8,
+    "water": 12
+  },
+  "banh-troi-nuoc": {
+    "flour": 28,
+    "bean": 15,
+    "sugar": 12,
+    "water": 45
+  },
+  "banh-trung-thu": {
+    "wheat": 24,
+    "lotus": 18,
+    "sugar": 30,
+    "oil": 14,
+    "egg": 8,
+    "water": 6
+  },
+  "banh-u": {
+    "sticky": 67,
+    "bean": 18,
+    "pork": 15
+  },
+  "banh-xeo": {
+    "flour": 22,
+    "shrimp": 10,
+    "pork": 12,
+    "veg": 24,
+    "oil": 8,
+    "coconut": 8,
+    "water": 16
+  },
+  "bo-kho": {
+    "beef": 35,
+    "onion": 12,
+    "tomato": 8,
+    "broth": 41,
+    "oil": 4
+  },
+  "bo-la-lot": {
+    "beef": 74,
+    "greens": 13,
+    "oil": 5,
+    "peanut": 8
+  },
+  "bo-luc-lac": {
+    "beef": 65,
+    "onion": 17,
+    "tomato": 11,
+    "oil": 7
+  },
+  "bo-ne": {
+    "beef": 43,
+    "egg": 22,
+    "bread": 20,
+    "oil": 8,
+    "onion": 7
+  },
+  "bo-nuong-la-lot": {
+    "beef": 73,
+    "greens": 15,
+    "peanut": 7,
+    "oil": 5
+  },
+  "bun-bo-hue": {
+    "noodle": 32,
+    "beef": 15,
+    "pork": 6,
+    "broth": 43,
+    "oil": 2,
+    "veg": 2
+  },
+  "bun-cha": {
+    "noodle": 40,
+    "pork": 26,
+    "veg": 15,
+    "sugar": 4,
+    "broth": 15
+  },
+  "bun-cha-ca": {
+    "noodle": 34,
+    "fish": 17,
+    "tomato": 9,
+    "broth": 36,
+    "oil": 4
+  },
+  "bun-dau-mam-tom": {
+    "noodle": 35,
+    "tofu": 26,
+    "oil": 8,
+    "pork": 14,
+    "veg": 17
+  },
+  "bun-mam": {
+    "noodle": 32,
+    "fish": 12,
+    "shrimp": 7,
+    "pork": 6,
+    "veg": 9,
+    "broth": 34
+  },
+  "bun-rieu": {
+    "noodle": 32,
+    "tomato": 13,
+    "crab": 9,
+    "tofu": 7,
+    "broth": 36,
+    "oil": 3
+  },
+  "bun-thit-nuong": {
+    "noodle": 39,
+    "chop": 25,
+    "veg": 19,
+    "peanut": 5,
+    "sugar": 4,
+    "oil": 4,
+    "water": 4
+  },
+  "ca-kho-to": {
+    "catfish": 75,
+    "sugar": 6,
+    "oil": 4,
+    "broth": 15
+  },
+  "ca-loc-nuong": {
+    "fish": 100
+  },
+  "ca-muoi-xoi": {
+    "eggplant": 97,
+    "sugar": 3
+  },
+  "ca-ri-ga": {},
+  "ca-sot-ca-chua": {
+    "fish": 65,
+    "tomato": 28,
+    "oil": 7
+  },
+  "canh-bi-do": {
+    "pumpkin": 38,
+    "pork": 8,
+    "broth": 54
+  },
+  "canh-chua": {
+    "fish": 16,
+    "tomato": 12,
+    "tamarind": 3,
+    "sugar": 3,
+    "veg": 11,
+    "broth": 55
+  },
+  "canh-cua": {
+    "crab": 10,
+    "greens": 23,
+    "broth": 67
+  },
+  "canh-kho-hoa": {
+    "bitter": 34,
+    "pork": 14,
+    "broth": 52
+  },
+  "canh-khoai-tim": {
+    "taro": 34,
+    "shrimp": 7,
+    "broth": 59
+  },
+  "cao-lau": {
+    "noodle": 47,
+    "chop": 20,
+    "veg": 15,
+    "broth": 12,
+    "oil": 6
+  },
+  "cha-ca-la-vong": {
+    "fish": 69,
+    "onion": 13,
+    "oil": 10,
+    "peanut": 8
+  },
+  "cha-com": {
+    "pork": 65,
+    "sticky": 24,
+    "oil": 7,
+    "water": 4
+  },
+  "cha-lui": {
+    "flour": 24,
+    "pork": 25,
+    "shrimp": 18,
+    "oil": 10,
+    "water": 23
+  },
+  "chao-long": {
+    "rice": 23,
+    "liver": 9,
+    "pork": 7,
+    "broth": 61
+  },
+  "chao-vit": {
+    "rice": 25,
+    "duck": 16,
+    "broth": 59
+  },
+  "com-chay-cha-bong": {
+    "cracker": 63,
+    "dried": 15,
+    "oil": 14,
+    "sugar": 8
+  },
+  "com-chien": {
+    "rice": 70,
+    "egg": 12,
+    "veg": 10,
+    "oil": 8
+  },
+  "com-ga-xoi-mo": {
+    "rice": 55,
+    "chicken": 32,
+    "oil": 8,
+    "veg": 5
+  },
+  "com-lam": {
+    "sticky": 100
+  },
+  "com-rang-dua-bo": {
+    "rice": 59,
+    "beef": 16,
+    "veg": 15,
+    "oil": 8,
+    "onion": 2
+  },
+  "com-tam": {
+    "rice": 55,
+    "chop": 25,
+    "egg": 10,
+    "veg": 6,
+    "oil": 4
+  },
+  "cua-hap-bia": {
+    "crab": 100
+  },
+  "cut-lon-xao-me": {
+    "quail": 62,
+    "tamarind": 10,
+    "sugar": 9,
+    "oil": 5,
+    "water": 14
+  },
+  "ga-chien-nuoc-mam": {
+    "chicken": 76,
+    "oil": 10,
+    "sugar": 7,
+    "water": 7
+  },
+  "ga-hap-la-chanh": {
+    "chicken": 100
+  },
+  "goi-ca-chich": {
+    "herring": 50,
+    "veg": 22,
+    "peanut": 12,
+    "onion": 12,
+    "oil": 4
+  },
+  "goi-cuon": {
+    "flour": 12,
+    "noodle": 23,
+    "shrimp": 16,
+    "pork": 12,
+    "veg": 25,
+    "water": 12
+  },
+  "hu-tieu": {
+    "noodle": 34,
+    "shrimp": 8,
+    "pork": 10,
+    "broth": 46,
+    "onion": 2
+  },
+  "khau-nhuc": {
+    "belly": 59,
+    "veg": 25,
+    "broth": 13,
+    "sugar": 3
+  },
+  "kho-muc-nuong": {},
+  "kho-quet": {
+    "belly": 25,
+    "shrimp": 15,
+    "sugar": 12,
+    "broth": 42,
+    "oil": 6
+  },
+  "lap-xuong": {
+    "sausage": 90,
+    "sugar": 10
+  },
+  "luon-om-chuoi-dau": {
+    "eel": 32,
+    "banana": 19,
+    "tofu": 15,
+    "broth": 30,
+    "oil": 4
+  },
+  "luon-xao-xa-ot": {
+    "eel": 70,
+    "onion": 19,
+    "oil": 8,
+    "sugar": 3
+  },
+  "mam-chung": {
+    "fish": 35,
+    "egg": 27,
+    "pork": 25,
+    "onion": 13
+  },
+  "mam-tep-chung-thit": {
+    "pork": 72,
+    "shrimp": 13,
+    "oil": 7,
+    "sugar": 8
+  },
+  "mi-quang": {
+    "noodle": 38,
+    "chicken": 13,
+    "shrimp": 7,
+    "veg": 9,
+    "peanut": 4,
+    "broth": 24,
+    "oil": 5
+  },
+  "mi-xao-gion": {
+    "pasta": 43,
+    "veg": 25,
+    "shrimp": 10,
+    "beef": 10,
+    "oil": 12
+  },
+  "muc-nhoi-thit": {
+    "squid": 55,
+    "pork": 31,
+    "onion": 10,
+    "oil": 4
+  },
+  "nam-pia": {},
+  "nem-chua": {},
+  "nem-nuong-nha-trang": {
+    "pork": 76,
+    "sugar": 7,
+    "flour": 6,
+    "water": 11
+  },
+  "nui-xao": {
+    "pasta": 56,
+    "beef": 15,
+    "veg": 20,
+    "oil": 9
+  },
+  "oc-buou-hap": {
+    "snail": 100
+  },
+  "oc-huong-xao": {
+    "snail": 80,
+    "oil": 9,
+    "onion": 8,
+    "sugar": 3
+  },
+  "oc-len-xao-dua": {
+    "snail": 54,
+    "coconut": 37,
+    "oil": 5,
+    "sugar": 4
+  },
+  "pho": {},
+  "rau-muong-xao": {
+    "greens": 90,
+    "oil": 8,
+    "onion": 2
+  },
+  "sup-cua": {
+    "crab": 13,
+    "egg": 10,
+    "starch": 5,
+    "broth": 72
+  },
+  "tau-hu-nhoi-thit": {
+    "tofu": 53,
+    "pork": 23,
+    "tomato": 18,
+    "oil": 6
+  },
+  "tau-hu-non": {
+    "tofu": 100
+  },
+  "thit-dong": {
+    "pork": 49,
+    "broth": 51
+  },
+  "thit-kho-tau": {
+    "belly": 28,
+    "chop": 29,
+    "egg": 20,
+    "sugar": 5,
+    "broth": 18
+  },
+  "thit-trau-gac-bep": {},
+  "tiet-canh": {},
+  "trung-vit-lon": {},
+  "xoi-gac": {
+    "sticky": 80,
+    "sugar": 9,
+    "coconut": 11
+  },
+  "xoi-nep-than": {
+    "sticky": 73,
+    "coconut": 18,
+    "sugar": 9
+  },
+  "xoi-xeo": {
+    "sticky": 72,
+    "bean": 18,
+    "onion": 5,
+    "oil": 5
+  }
+}

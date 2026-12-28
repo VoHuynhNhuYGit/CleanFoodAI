@@ -1,3 +1,5 @@
+> **Bản 1.1.0** · Đọc [Database và bản cài](DATABASE_MOBILE.md) trước khi chạy.
+
 <p align="center">
   <img src="frontend/web/icons/Icon-192.png" width="72" alt="Biểu tượng chiếc lá của CleanFoodAI">
 </p>
@@ -54,9 +56,9 @@ Với [bản ghi tham chiếu FDC 2707124](database/data/nutrition.json), 100 g 
 
 ## AI, dữ liệu và quyền riêng tư
 
-**Nhận diện trên thiết bị.** Ứng dụng dùng [Google AIY Food V1](https://www.kaggle.com/models/google/aiy/tfLite/vision-classifier-food-v1/1) qua TensorFlow Lite trên Android và MediaPipe trên Web. Ảnh được xử lý ngay trên thiết bị hoặc trong trình duyệt. AI gợi ý tên món, còn khối lượng do người dùng nhập. Dự án chưa có kết quả đánh giá độ chính xác trên tập ảnh món Việt.
+**Nhận diện trên thiết bị.** CleanFoodAI B0 v1 full dùng TensorFlow Lite trên Android và MediaPipe trên Web. Xem [hướng dẫn và kiểm thử B0](B0.md). Người dùng xác nhận món và nhập khối lượng. Các báo cáo trước ngày 25/12/2026 mô tả bản AI cũ.
 
-**Nguồn dinh dưỡng.** Thư viện ban đầu gồm 57 bản ghi từ [USDA FoodData Central](https://fdc.nal.usda.gov/). Khi nhãn AI chưa có dữ liệu tương ứng, bạn có thể tìm món khác hoặc tự nhập. Xem [nguồn dữ liệu, giới hạn của model và quy trình huấn luyện](ai/reports/EVALUATION.md).
+**Nguồn dinh dưỡng.** Thư viện có 158 mục, gồm 57 bản ghi gốc từ [USDA FoodData Central](https://fdc.nal.usda.gov/). Khi nhãn AI chưa có dữ liệu tương ứng, bạn có thể tìm món khác hoặc tự nhập. Xem [nguồn dữ liệu, giới hạn của model và quy trình huấn luyện](B0.md).
 
 **Lưu trữ.** Chế độ khách lưu nhật ký trên máy. Lịch sử quét, ảnh thu nhỏ và đồng bộ đều mặc định tắt. Bạn có thể xóa lịch sử quét mà vẫn giữ các bữa đã lưu. Trên Web, xóa dữ liệu trang có thể làm mất nhật ký cục bộ. Hãy xuất CSV trước khi xóa nếu cần giữ một bản sao.
 

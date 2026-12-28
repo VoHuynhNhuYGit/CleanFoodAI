@@ -113,106 +113,108 @@ class Shell extends ConsumerWidget {
         child: Row(
           children: [
             if (rail)
-              Container(
-                width: large ? 238 : 84,
+              Material(
                 color: surface,
-                padding: EdgeInsets.symmetric(
-                  horizontal: large ? 16 : 10,
-                  vertical: 24,
-                ),
-                child: Column(
-                  children: [
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Brand(compact: !large),
-                    ),
-                    const SizedBox(height: 36),
-                    Expanded(
-                      child: ListView(
-                        children: [
-                          for (final (i, d) in destinations.indexed)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 6),
-                              child: Tooltip(
-                                message: large ? '' : d.$2,
-                                child: Material(
-                                  color: index == i
-                                      ? mint(context)
-                                      : Colors.transparent,
-                                  borderRadius: BorderRadius.circular(15),
-                                  child: InkWell(
-                                    onTap: () => navigate(i),
+                child: Container(
+                  width: large ? 238 : 84,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: large ? 16 : 10,
+                    vertical: 24,
+                  ),
+                  child: Column(
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Brand(compact: !large),
+                      ),
+                      const SizedBox(height: 36),
+                      Expanded(
+                        child: ListView(
+                          children: [
+                            for (final (i, d) in destinations.indexed)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 6),
+                                child: Tooltip(
+                                  message: large ? '' : d.$2,
+                                  child: Material(
+                                    color: index == i
+                                        ? mint(context)
+                                        : Colors.transparent,
                                     borderRadius: BorderRadius.circular(15),
-                                    child: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: 15,
-                                        horizontal: large ? 16 : 4,
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment: large
-                                            ? MainAxisAlignment.start
-                                            : MainAxisAlignment.center,
-                                        children: [
-                                          Icon(
-                                            d.$3,
-                                            size: 23,
-                                            color: index == i
-                                                ? primary(context)
-                                                : muted(context),
-                                          ),
-                                          if (large) ...[
-                                            const SizedBox(width: 14),
-                                            Expanded(
-                                              child: Text(
-                                                d.$2,
-                                                style: TextStyle(
-                                                  fontWeight: index == i
-                                                      ? FontWeight.w700
-                                                      : FontWeight.w500,
-                                                  color: index == i
-                                                      ? primary(context)
-                                                      : muted(context),
+                                    child: InkWell(
+                                      onTap: () => navigate(i),
+                                      borderRadius: BorderRadius.circular(15),
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 15,
+                                          horizontal: large ? 16 : 4,
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment: large
+                                              ? MainAxisAlignment.start
+                                              : MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              d.$3,
+                                              size: 23,
+                                              color: index == i
+                                                  ? primary(context)
+                                                  : muted(context),
+                                            ),
+                                            if (large) ...[
+                                              const SizedBox(width: 14),
+                                              Expanded(
+                                                child: Text(
+                                                  d.$2,
+                                                  style: TextStyle(
+                                                    fontWeight: index == i
+                                                        ? FontWeight.w700
+                                                        : FontWeight.w500,
+                                                    color: index == i
+                                                        ? primary(context)
+                                                        : muted(context),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
+                                            ],
                                           ],
-                                        ],
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    if (large)
-                      ListTile(
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 6,
+                          ],
                         ),
-                        leading: CircleAvatar(
-                          backgroundColor: mint(context),
-                          child: Icon(
-                            Icons.person_rounded,
-                            color: primary(context),
+                      ),
+                      if (large)
+                        ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 6,
                           ),
+                          leading: CircleAvatar(
+                            backgroundColor: mint(context),
+                            child: Icon(
+                              Icons.person_rounded,
+                              color: primary(context),
+                            ),
+                          ),
+                          title: Text(
+                            name.isNotEmpty
+                                ? name
+                                : (m.account.isEmpty ? 'Khách' : 'Cá nhân'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          subtitle: Text(
+                            m.j.settings['sync'] == true
+                                ? 'Đã bật đồng bộ'
+                                : 'Lưu trên máy',
+                          ),
+                          onTap: () => navigate(7),
                         ),
-                        title: Text(
-                          name.isNotEmpty
-                              ? name
-                              : (m.account.isEmpty ? 'Khách' : 'Cá nhân'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        subtitle: Text(
-                          m.j.settings['sync'] == true
-                              ? 'Đã bật đồng bộ'
-                              : 'Lưu trên máy',
-                        ),
-                        onTap: () => navigate(7),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             Expanded(

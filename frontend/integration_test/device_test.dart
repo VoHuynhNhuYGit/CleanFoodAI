@@ -24,7 +24,7 @@ void main() {
       final recognition = DeviceRecognition();
       final catalog = (await repo.load()).foods;
       final output = await recognition.recognize(jpeg, catalog);
-      expect(output.length, lessThanOrEqualTo(3));
+      expect(output.length, equals(3));
       final id = uid(), op = uid();
       await repo.remember(
         Scan(id, modelVersion, now, output, null, null, jpeg),

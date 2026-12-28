@@ -29,7 +29,8 @@ void main() {
     );
     expect(predictions.first.foodId, isNull);
     expect(predictions.last.foodId, 'a');
-    expect(ranked([.9, .1], ['none', 'x'], {}, []), isEmpty);
+    expect(ranked([.9, .1], ['baba-nau-chuoi-dau', 'x'], {}, []).first.name,
+        'Ba ba nấu chuối đậu');
   });
   testWidgets('Bố cục 6 kích thước và các tuyến chính', (tester) async {
     final m = JournalModel();
