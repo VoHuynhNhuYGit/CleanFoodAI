@@ -31,10 +31,17 @@ if (!["localhost","127.0.0.1"].includes(new URL(url).hostname)) throw Error("Loc
     await page.waitForFunction(()=>document.body.innerText.includes("Kết quả nhận diện"),null,{timeout:12000}).catch(()=>{});
     assert.match(await snapshot(),/Kết quả nhận diện/);
     await click("Tìm món thủ công");
-    await page.getByRole("textbox").first().fill("pho thit");
-    await page.waitForTimeout(600);
-    await page.getByRole("button",{name:/Phở thịt/}).first().click({force:true});
-    await page.waitForTimeout(800);
+    assert.match(await snapshot(), /Thư viện còn trống/);
+    await click("Tạo món");
+    for (const [name, value] of [
+      ["Tên món", "Phở thịt"], ["Năng lượng", "77"], ["Protein", "5"],
+      ["Carbohydrate", "8"], ["Chất béo", "3"],
+    ]) {
+      const field = page.getByRole("textbox", {name: new RegExp(name)});
+      await field.click({force:true, timeout:5000});
+      await page.keyboard.type(value, {delay:50});
+    }
+    await click("Lưu món");
     await page.getByRole("checkbox",{name:"200 g",exact:true}).click({force:true});
     await page.waitForTimeout(800);
     assert.match(await snapshot(),/154 kcal/);

@@ -2,6 +2,12 @@
 
 Bản triển khai theo yêu cầu Friendly Minimalism ngày 15/12/2026. Khi khởi tạo chỉ có README v2.0 và bộ skill. Không có prototype hoặc ảnh tham chiếu để so khớp từng pixel. Bảng dưới dùng số màn hình trong yêu cầu mới, còn F và BR giữ nghĩa trong README.
 
+## Trang quản trị bổ sung
+
+Mở `/admin` trên Web hoặc chọn **Cá nhân → Trang quản trị** khi đã có quyền. Tuyến này độc lập với thanh điều hướng S01–S25. Người chưa đăng nhập thấy biểu mẫu đăng nhập. Tài khoản thường thấy thông báo cần quyền và có thể trở về ứng dụng.
+
+Phía trên là số tài khoản, tài khoản đã khóa, bữa đã đồng bộ và phản hồi AI. Bên dưới có ba tab **Người dùng**, **Món ăn** và **Phản hồi AI**. Chọn dòng tài khoản để xem chi tiết. Nút khóa và mở khóa luôn yêu cầu xác nhận. Trên màn hình hẹp, vai trò và trạng thái nằm dưới email. Nút **Tải lại** cập nhật số liệu từ máy chủ.
+
 ## Điều hướng
 
 | Mã mới | Điểm vào | Hành vi và nguồn trạng thái |
@@ -14,6 +20,7 @@ Bản triển khai theo yêu cầu Friendly Minimalism ngày 15/12/2026. Khi kh�
 | S11, S15, S17 | Hộp thoại dùng chung từ nhận diện, thư viện, lịch sử hoặc nhật ký | Nhập g, xem số liệu thay đổi tức thì, chọn bữa và thời điểm, ghi chú, xác nhận dữ liệu thiếu. Sửa giờ của bữa ảnh hưởng tất cả món của bữa |
 | S12–S14 | /foods | Tìm không dấu, lọc danh mục, chi tiết trên 100 g, đánh dấu yêu thích và tạo món tự nhập |
 | S16 | /diary | Lịch, tổng ngày, các bữa, món, thêm vào bữa, sửa và xác nhận xóa |
+| Thực đơn | /menus từ Trang chủ, Nhật ký hoặc Cá nhân | Lịch sử ăn uống theo ngày, thực đơn đã lưu và kế hoạch. Chọn từng món để xác nhận ghi vào nhật ký. Thực đơn tương lai chỉ dùng để chuẩn bị bữa |
 | S18 | /history | Tìm và lọc ngày, ảnh thu nhỏ nếu cho phép, gợi ý và lựa chọn cuối riêng, liên kết bữa đã lưu |
 | S19 | /stats | Ngày, tuần từ thứ hai, tháng dương lịch. Cột hoặc đường cho năng lượng, vòng tròn cho tỷ lệ năng lượng từ macro đủ dữ liệu |
 | S20 | /stars | Tìm và chọn từ các món đã lưu yêu thích |

@@ -1,1 +1,8 @@
-{"indexes":[],"fieldOverrides":[]}
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {"collectionGroup":"meals","fieldPath":"hasScan","indexes":[{"order":"ASCENDING","queryScope":"COLLECTION_GROUP"}]},
+    {"collectionGroup":"aiReports","fieldPath":"sent","indexes":[{"order":"DESCENDING","queryScope":"COLLECTION_GROUP"}]},
+    {"collectionGroup":"public","fieldPath":"changes","indexes":[]}
+  ]
+}

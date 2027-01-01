@@ -24,9 +24,13 @@ part 'shared/widgets.dart';
 part 'features/dashboard/home.dart';
 part 'features/food_library/library.dart';
 part 'features/meal_diary/diary.dart';
+part 'features/meal_diary/menus.dart';
 part 'features/recognition/scanner.dart';
 part 'features/analytics/analytics.dart';
 part 'features/profile/profile.dart';
+part 'features/admin/admin.dart';
+part 'features/admin/users.dart';
+part 'features/admin/catalog.dart';
 
 const destinations = [
   ('/', 'Trang chủ', Icons.home_rounded),
@@ -37,9 +41,11 @@ const destinations = [
   ('/history', 'Lịch sử', Icons.history_rounded),
   ('/stars', 'Yêu thích', Icons.favorite_border_rounded),
   ('/profile', 'Cá nhân', Icons.person_outline_rounded),
+  ('/menus', 'Thực đơn', Icons.event_note_rounded),
 ];
 final routes = GoRouter(
   routes: [
+    GoRoute(path: '/admin', builder: (_, state) => const AdminPage()),
     for (final (index, item) in destinations.indexed)
       GoRoute(path: item.$1, builder: (_, state) => Shell(index)),
   ],
@@ -49,6 +55,12 @@ class CleanFoodApp extends ConsumerWidget {
   const CleanFoodApp({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(vm.select((m) => m.account), (previous, current) {
+      // Dismiss pickers, drafts and dialogs belonging to the previous session.
+      routes.routerDelegate.navigatorKey.currentState?.popUntil(
+        (r) => r.isFirst,
+      );
+    });
     final dark = ref.watch(vm.select((m) => m.data?.settings['dark'] == true));
     return MaterialApp.router(
       title: 'CleanFoodAI',
@@ -106,6 +118,7 @@ class Shell extends ConsumerWidget {
       4 => Analytics(m),
       5 => History(m),
       6 => Library(m, stars: true),
+      8 => MenusView(m),
       _ => Profile(m),
     };
     return Scaffold(
@@ -201,7 +214,7 @@ class Shell extends ConsumerWidget {
                         title: Text(
                           name.isNotEmpty
                               ? name
-                              : (m.account.isEmpty ? 'Khách' : 'Cá nhân'),
+                              : (m.account.isEmpty ? 'Khách' : m.cloud.email),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),

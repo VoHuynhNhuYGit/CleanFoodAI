@@ -77,6 +77,8 @@ class _LibraryState extends State<Library> {
             Icons.search_off_rounded,
             widget.stars
                 ? 'Chưa có món yêu thích phù hợp.'
+                : m.j.foods.isEmpty && query.isEmpty
+                ? 'Thư viện còn trống. Hãy tạo món đầu tiên.'
                 : 'Chưa tìm thấy món phù hợp.',
             TextButton(
               onPressed: () async {

@@ -51,6 +51,7 @@ node_modules/
 .firebase/
 *.log
 .env*
+!/frontend/.env.example
 *.local.json
 __pycache__/
 ai/datasets/

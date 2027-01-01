@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'food_fixture.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -29,7 +30,7 @@ void main() {
     );
     expect(predictions.first.foodId, isNull);
     expect(predictions.last.foodId, 'a');
-    expect(ranked([.9, .1], ['none', 'x'], {}, []), isEmpty);
+    expect(ranked([.9, .1], ['banh-bao', 'x'], {}, []).first.name, 'banh bao');
   });
   testWidgets('Bố cục 6 kích thước và các tuyến chính', (tester) async {
     final m = JournalModel();
@@ -65,6 +66,13 @@ void main() {
     }
     routes.go('/foods');
     await tester.pumpAndSettle();
+    expect(
+      find.text('Thư viện còn trống. Hãy tạo món đầu tiên.'),
+      findsOneWidget,
+    );
+    expect(find.text('Tự nhập món'), findsOneWidget);
+    await tester.runAsync(() => m.save((r) => r.saveFood(personalFood())));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'pho thit');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Phở thịt'));
@@ -74,6 +82,34 @@ void main() {
     await tester.tap(find.text('200 g'));
     await tester.pumpAndSettle();
     expect(find.text('154 kcal'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byTooltip('Đóng'));
+    await tester.pumpAndSettle();
+    final entry = MenuDish('lunch', m.j.foods.single, 200);
+    await tester.runAsync(() async {
+      await m.save(
+        (r) => r.saveMenu(FoodMenu(uid(), 'Bữa trưa', null, [entry])),
+      );
+      await m.save(
+        (r) => r.saveMenu(
+          FoodMenu(uid(), 'Ngày mai', day(shift(DateTime.now(), 1)), [entry]),
+        ),
+      );
+    });
+    routes.go('/menus');
+    tester.view.physicalSize = const Size(360, 880);
+    await tester.pumpAndSettle();
+    expect(find.text('Chưa có bữa ăn nào trong nhật ký.'), findsOneWidget);
+    await tester.tap(find.text('Kế hoạch'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ngày mai'), findsOneWidget);
+    expect(find.byTooltip('Ghi vào nhật ký'), findsNothing);
+    await tester.tap(find.text('Đã lưu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Ghi vào nhật ký'));
+    await tester.pumpAndSettle();
+    expect(find.text('154 kcal'), findsOneWidget);
+    expect(m.j.meals, isEmpty);
     expect(tester.takeException(), isNull);
   });
 }

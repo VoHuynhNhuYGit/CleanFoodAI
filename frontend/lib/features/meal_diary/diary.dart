@@ -7,17 +7,20 @@ Future<void> editItem(
   Meal? parent,
   Entry? item,
   String? scan,
+  MenuDish? planned,
+  DateTime? plannedDay,
 }) async {
   final op = uid(), entryId = uid(), mealId = uid();
   var food = start;
   int inputVersion = 0;
-  var grams = item == null
+  final weight = item?.grams ?? planned?.grams;
+  var grams = weight == null
       ? ''
-      : item.grams
+      : weight
             .toString()
             .replaceFirst(RegExp(r'\.0$'), '')
             .replaceAll('.', ',');
-  final time = DateTime.now(), base = parent?.wall ?? m.date;
+  final time = DateTime.now(), base = parent?.wall ?? plannedDay ?? m.date;
   var selected = DateTime(
     base.year,
     base.month,
@@ -25,7 +28,8 @@ Future<void> editItem(
     parent?.wall.hour ?? time.hour,
     parent?.wall.minute ?? time.minute,
   );
-  String kind = parent?.type ?? mealAt(time.hour), memo = parent?.note ?? '';
+  String kind = parent?.type ?? planned?.type ?? mealAt(time.hour),
+      memo = parent?.note ?? '';
   bool ack = false, changedTime = false;
   Meal? target = parent;
   final success = await sheet<bool>(
@@ -363,6 +367,22 @@ class DiaryView extends StatelessWidget {
       'Nhật ký',
       [
         dateBar(c, m.date, m.selectDate),
+        Wrap(
+          spacing: 8,
+          children: [
+            TextButton.icon(
+              onPressed: () => c.go('/menus'),
+              icon: const Icon(Icons.event_note_outlined),
+              label: const Text('Thực đơn'),
+            ),
+            if (list.isNotEmpty)
+              TextButton.icon(
+                onPressed: () => editMenu(c, m, meals: list),
+                icon: const Icon(Icons.bookmark_add_outlined),
+                label: const Text('Lưu thực đơn'),
+              ),
+          ],
+        ),
         gap(),
         if (list.isEmpty)
           empty(

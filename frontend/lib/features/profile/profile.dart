@@ -52,19 +52,47 @@ class Profile extends StatelessWidget {
             },
           ),
         ),
-        if (!linked && cloud.active)
+        if (!linked && cloud.active) ...[
+          sub(
+            c,
+            'Đăng nhập để mở thư viện món, nhật ký và thực đơn riêng. Dữ liệu khách được giữ tách biệt.',
+          ),
+          gap(10),
           FilledButton(
             onPressed: () => login(c, m),
             child: const Text('Đăng nhập hoặc đăng ký'),
           ),
+        ],
         if (!cloud.active)
           sub(c, 'Chế độ trên máy · Chưa kết nối dịch vụ tài khoản.'),
         if (emulator) sub(c, 'Môi trường thử nghiệm Firebase Emulator'),
         if (linked) ...[
+          if (cloud.admin)
+            tile(
+              Icons.admin_panel_settings_outlined,
+              'Trang quản trị',
+              () => c.go('/admin'),
+            ),
+          tile(Icons.feedback_outlined, 'Rút phản hồi AI đã gửi', () async {
+            if (await ask(
+                  c,
+                  'Rút phản hồi AI?',
+                  'Xóa phản hồi nhận diện mới nhất của tài khoản trên máy chủ.',
+                  yes: 'Rút phản hồi',
+                ) &&
+                c.mounted) {
+              if (await attempt(c, () async {
+                    await cloud.request('reportPrediction', {'withdraw': true});
+                  }) &&
+                  c.mounted) {
+                toast(c, 'Đã xóa phản hồi nếu có.');
+              }
+            }
+          }),
           SwitchListTile(
             title: const Text('Đồng bộ dữ liệu'),
             subtitle: const Text(
-              'Nhật ký, món tự nhập, yêu thích, mục tiêu, tên và giao diện. Không gồm ảnh và lịch sử quét.',
+              'Lưu và xem lại nhật ký, món tự nhập, thực đơn, kế hoạch, yêu thích, mục tiêu, tên và giao diện trên thiết bị khác. Không gồm ảnh và lịch sử quét.',
             ),
             value: m.j.settings['sync'] == true,
             onChanged: m.syncing
@@ -127,7 +155,6 @@ class Profile extends StatelessWidget {
                   c.mounted) {
                 await attempt(c, () async {
                   await cloud.logout();
-                  await m.changeAccount('');
                 });
               }
             },
@@ -142,7 +169,7 @@ class Profile extends StatelessWidget {
       gap(),
       panel(c, [
         heading('Tiện ích'),
-        for (final i in [3, 5, 6])
+        for (final i in [8, 3, 5, 6])
           tile(
             destinations[i].$3,
             destinations[i].$2,
@@ -188,7 +215,7 @@ class Profile extends StatelessWidget {
             c,
             'Về CleanFoodAI',
             const Text(
-              'Scan Food. Know Your Nutrition.\n\nUSDA FoodData Central · SR Legacy 04/2018 và FNDDS 2021–2023. Thành phần thực tế có thể khác tùy nguyên liệu và cách nấu.\n\nGoogle AIY Food V1 · Gợi ý tên món trên thiết bị, có thể nhầm với món ngoài tập. Ảnh không xác định chính xác khối lượng, nguyên liệu hoặc dị ứng.',
+              'Scan Food. Know Your Nutrition.\n\nSố liệu dinh dưỡng đến từ món bạn tự nhập hoặc thư viện chung. Thành phần thực tế có thể khác tùy nguyên liệu và cách nấu.\n\nCleanFood 103 · Gợi ý tên món trên thiết bị, có thể nhầm với món ngoài tập. Ảnh không xác định chính xác khối lượng, nguyên liệu hoặc dị ứng.',
             ),
           ),
         ),
@@ -205,7 +232,8 @@ Widget tile(IconData icon, String label, VoidCallback onTap) => ListTile(
 );
 void login(BuildContext c, JournalModel m) {
   int mode = 0;
-  String email = '', password = '';
+  String email = '', password = '', confirmation = '';
+  bool hidden = true;
   sheet(
     c,
     'Tài khoản',
@@ -215,45 +243,87 @@ void login(BuildContext c, JournalModel m) {
         children: [
           sub(
             ctx,
-            'Dữ liệu khách ở lại trên máy. Bạn có thể đăng xuất để xem lại.',
+            mode == 2
+                ? 'Nhập email của tài khoản để nhận liên kết đặt lại mật khẩu.'
+                : 'Mỗi tài khoản có nhật ký và thực đơn riêng trên máy. Để dùng trên nhiều thiết bị, bật đồng bộ ở mục Cá nhân. Dữ liệu khách vẫn được giữ riêng.',
           ),
           gap(),
           TextField(
             keyboardType: TextInputType.emailAddress,
             autofillHints: const [AutofillHints.email],
-            decoration: const InputDecoration(labelText: 'Email'),
+            decoration: const InputDecoration(
+              labelText: 'Email',
+              prefixIcon: Icon(Icons.mail_outline),
+            ),
             onChanged: (s) => email = s,
           ),
           gap(),
           if (mode != 2) ...[
             TextField(
-              obscureText: true,
-              decoration: const InputDecoration(labelText: 'Mật khẩu'),
+              key: ValueKey(mode),
+              obscureText: hidden,
+              autofillHints: [
+                mode == 1 ? AutofillHints.newPassword : AutofillHints.password,
+              ],
+              decoration: InputDecoration(
+                labelText: 'Mật khẩu',
+                prefixIcon: const Icon(Icons.lock_outline),
+                suffixIcon: IconButton(
+                  tooltip: hidden ? 'Hiện mật khẩu' : 'Ẩn mật khẩu',
+                  onPressed: () => set(() => hidden = !hidden),
+                  icon: Icon(
+                    hidden
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                  ),
+                ),
+              ),
               onChanged: (s) => password = s,
+            ),
+            gap(),
+          ],
+          if (mode == 1) ...[
+            TextField(
+              obscureText: hidden,
+              decoration: const InputDecoration(
+                labelText: 'Nhập lại mật khẩu',
+                prefixIcon: Icon(Icons.lock_outline),
+              ),
+              onChanged: (s) => confirmation = s,
             ),
             gap(),
           ],
           Submit(
             ['Đăng nhập', 'Đăng ký', 'Gửi email đặt lại mật khẩu'][mode],
             () async {
-              if (!email.contains('@') || mode != 2 && password.length < 6) {
-                throw const Problem(
-                  'Kiểm tra email và mật khẩu (ít nhất 6 ký tự).',
-                );
+              if (!RegExp(
+                r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
+              ).hasMatch(email.trim())) {
+                throw const Problem('Nhập địa chỉ email hợp lệ.');
               }
-              await m.cloud.logIn(mode, email.trim(), password);
-              if (ctx.mounted) Navigator.pop(ctx);
-              if (mode == 2) {
+              if (mode != 2 && password.length < 6) {
+                throw const Problem('Mật khẩu cần ít nhất 6 ký tự.');
+              }
+              if (mode == 1 && password != confirmation) {
+                throw const Problem('Mật khẩu nhập lại chưa khớp.');
+              }
+              final action = mode;
+              await m.cloud.logIn(action, email.trim(), password);
+              if (action == 2 && ctx.mounted) {
+                Navigator.pop(ctx);
                 if (c.mounted) {
                   toast(c, 'Kiểm tra hộp thư để đặt lại mật khẩu.');
                 }
-              } else {
-                await m.changeAccount(m.cloud.uid);
               }
             },
+            key: ValueKey('submit-$mode'),
           ),
           TextButton(
-            onPressed: () => set(() => mode = mode == 0 ? 1 : 0),
+            onPressed: () => set(() {
+              mode = mode == 0 ? 1 : 0;
+              password = confirmation = '';
+              hidden = true;
+            }),
             child: Text(mode == 0 ? 'Tạo tài khoản mới' : 'Quay lại đăng nhập'),
           ),
           if (mode == 0)
@@ -293,10 +363,9 @@ void deleteUser(BuildContext c, JournalModel m) {
             )) {
               return;
             }
+            final accountRepo = m.repo;
             await m.cloud.erase(pass);
-            await m.repo.clear('all');
-            if (ctx.mounted) Navigator.pop(ctx);
-            await m.changeAccount('');
+            await accountRepo.clear('all');
           }),
         ],
       ),
@@ -377,7 +446,7 @@ void privacy(BuildContext c, JournalModel m) => sheet(
             (
               'all',
               'Xóa hồ sơ trên máy',
-              'Xóa cả nhật ký, món tự nhập, cài đặt và dữ liệu chưa đồng bộ trên máy. Bản đám mây vẫn còn.',
+              'Xóa cả nhật ký, thực đơn, kế hoạch, món tự nhập, cài đặt và dữ liệu chưa đồng bộ trên máy. Bản đám mây vẫn còn.',
             ),
           ])
             tile(Icons.delete_outline, name, () async {

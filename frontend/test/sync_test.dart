@@ -7,11 +7,12 @@ import 'package:cleanfood_database/cleanfood_database.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'food_fixture.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();
-  test('Nâng SQLite v1 lên v2 giữ snapshot và hồ sơ cũ', () async {
+  test('Nâng SQLite v1 giữ snapshot và hồ sơ cũ', () async {
     final dir = await Directory.systemTemp.createTemp('cleanfood-test-');
     final path = '${dir.path}/journal.db';
     addTearDown(() async {
@@ -50,11 +51,82 @@ void main() {
     final db = await openJournal(factory: databaseFactoryFfi, path: path);
     addTearDown(db.close);
     final journal = await (await LocalJournal.forUser(db)).load();
-    expect(await db.getVersion(), 2);
+    expect(await db.getVersion(), schemaVersion);
     expect(journal.profile, old.profile);
     expect(journal.meals.single.summary.total[0], 125);
-    expect(journal.foods.any((v) => v.id == '2707124'), isTrue);
+    expect(journal.foods.single.id, f.id);
     expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
+  });
+  test('V2 bỏ món có sẵn, giữ món riêng, lịch sử và sửa được bữa cũ', () async {
+    final dir = await Directory.systemTemp.createTemp('cleanfood-v2-');
+    final path = '${dir.path}/journal.db';
+    addTearDown(() async {
+      await databaseFactoryFfi.deleteDatabase(path);
+      await dir.delete();
+    });
+    final old = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 2,
+        onCreate: (db, version) => migrateJournal(db, 0, version),
+      ),
+    );
+    final guest = await LocalJournal.forUser(old);
+    final other = await LocalJournal.forUser(old, 'other');
+    await old.insert('metadata', {'key': 'seed', 'value': 'usda-1'});
+    await putFood(old, legacyFood, null);
+    final own = personalFood();
+    await guest.saveFood(own);
+    await guest.favorite(own, true);
+    await other.favorite(legacyFood, true);
+    final scan = uid();
+    await guest.preferences({'history': true});
+    await guest.remember(
+      Scan(
+        scan,
+        'v1',
+        now,
+        [Prediction('pho', .9, legacyFood.id)],
+        null,
+        null,
+        null,
+      ),
+    );
+    await guest.confirm(scan, legacyFood);
+    final meal = Meal(uid(), 'lunch', '', now, 420, [
+      Entry(uid(), uid(), legacyFood, 200, 'scan', scan),
+    ]);
+    await guest.commit(meal, uid());
+    await old.close();
+
+    final db = await openJournal(factory: databaseFactoryFfi, path: path);
+    final repo = await LocalJournal.forUser(db);
+    final journal = await repo.load();
+    expect(journal.foods.single.id, own.id);
+    expect(journal.favorites, {own.id});
+    expect(journal.scans.single.choice, legacyFood.name);
+    final saved = journal.meals.single;
+    expect(saved.items.single.scan, scan);
+    expect(saved.summary.total[0], 154);
+    final account = await LocalJournal.forUser(db, 'other');
+    await reconcile(account, 'favorites_${legacyFood.id}', {
+      'revision': 1,
+      'value': {'id': legacyFood.id},
+    });
+    expect((await account.load()).foods, isEmpty);
+    expect((await account.load()).favorites, isEmpty);
+    await expectLater(account.commit(meal, uid()), throwsA(isA<Problem>()));
+    await repo.commit(
+      saved.revise([saved.items.single.change(legacyFood, 100)]),
+      uid(),
+    );
+    await db.close();
+    final reopened = await openJournal(factory: databaseFactoryFfi, path: path);
+    addTearDown(reopened.close);
+    final result = await (await LocalJournal.forUser(reopened)).load();
+    expect(result.meals.single.summary.total[0], 77);
+    expect(result.foods.single.id, own.id);
+    expect(await reopened.rawQuery('PRAGMA foreign_key_check'), isEmpty);
   });
   test(
     'Đồng bộ chọn phiên bản, giữ thay đổi mới và ngăn hồi sinh bữa đã xóa',
@@ -66,7 +138,8 @@ void main() {
       addTearDown(db.close);
       final r = await LocalJournal.forUser(db, 'local-account');
       final guest = await LocalJournal.forUser(db);
-      final f = (await r.load()).foods.firstWhere((v) => v.id == '2707124');
+      final f = legacyFood;
+      await putFood(db, f, null);
       await guest.preferences({'sync': true});
       await guest.favorite(f, true);
       expect((await guest.load()).pending, isEmpty);

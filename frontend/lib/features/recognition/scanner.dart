@@ -329,6 +329,42 @@ class _ScannerState extends State<Scanner> with WidgetsBindingObserver {
         icon: const Icon(Icons.search),
         label: const Text('Tìm món thủ công'),
       ),
+      if (list != null && list.isNotEmpty && widget.m.account.isNotEmpty)
+        TextButton.icon(
+          icon: const Icon(Icons.feedback_outlined),
+          label: const Text('Báo gợi ý chưa đúng'),
+          onPressed: busy
+              ? null
+              : () async {
+                  final m = widget.m;
+                  final prediction = list.first.name;
+                  final correct = await selectFood(c, m);
+                  if (correct == null || !c.mounted) return;
+                  if (correct.name == prediction) {
+                    toast(c, 'Tên món trùng với gợi ý đầu tiên.');
+                    return;
+                  }
+                  if (!await ask(
+                        c,
+                        'Gửi phản hồi AI?',
+                        'Gửi “$prediction” → “${correct.name}” và phiên bản model để quản trị viên xem lại. Không gửi ảnh. Firebase lưu phản hồi mới nhất theo tài khoản. Bạn có thể rút lại ở Cá nhân.',
+                        yes: 'Gửi phản hồi',
+                      ) ||
+                      !c.mounted) {
+                    return;
+                  }
+                  if (await attempt(c, () async {
+                        await m.cloud.request('reportPrediction', {
+                          'prediction': prediction,
+                          'correction': correct.name,
+                          'model': modelVersion,
+                        });
+                      }) &&
+                      c.mounted) {
+                    toast(c, 'Đã gửi phản hồi AI.');
+                  }
+                },
+        ),
     ]);
     return page(c, list == null ? 'Quét món ăn' : 'Kết quả nhận diện', [
       duo(capture, result),

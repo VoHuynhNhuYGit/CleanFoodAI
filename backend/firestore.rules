@@ -1,10 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
+  match /public/catalog {
+   allow get: if true;
+  }
   match /users/{uid}/{type}/{id} {
    allow read: if request.auth != null && request.auth.uid == uid
-    && type in ['meals','customFoods','goals','favorites','settings','tombstones']
-    && (!exists(/databases/$(database)/documents/users/$(uid)) || !get(/databases/$(database)/documents/users/$(uid)).data.get('deleting',false));
+    && type in ['meals','menus','customFoods','goals','favorites','settings','tombstones']
+    && (!exists(/databases/$(database)/documents/users/$(uid)) ||
+        (!get(/databases/$(database)/documents/users/$(uid)).data.get('blocked',false)
+        && !get(/databases/$(database)/documents/users/$(uid)).data.get('deleting',false)));
    // Only callable functions validate and write snapshots, revisions and receipts.
    allow write: if false;
   }

@@ -1,6 +1,6 @@
-import 'package:cleanfood_database/cleanfood_database.dart';
 import 'dart:convert';
-import 'package:flutter/services.dart';
+import 'dart:typed_data';
+import 'package:cleanfood_database/cleanfood_database.dart';
 import 'package:sqflite/sqflite.dart';
 import '../domain/models.dart';
 import 'platform_db.dart' if (dart.library.js_interop) 'web_db.dart';
@@ -9,7 +9,7 @@ int get now => DateTime.now().millisecondsSinceEpoch;
 Json decode(Object? s) => jsonDecode(s as String) as Json;
 
 Future<Database> openJournal({DatabaseFactory? factory, String? path}) async {
-  final db = await (factory ?? platformFactory).openDatabase(
+  return (factory ?? platformFactory).openDatabase(
     path ?? await platformPath(),
     options: OpenDatabaseOptions(
       version: schemaVersion,
@@ -18,22 +18,38 @@ Future<Database> openJournal({DatabaseFactory? factory, String? path}) async {
       onUpgrade: migrateJournal,
     ),
   );
-  final seed = await rootBundle.loadString(nutritionAsset);
-  await db.transaction((t) async {
-    final last = await t.rawQuery(
-      "SELECT value FROM metadata WHERE key='seed'",
-    );
-    if (last.isNotEmpty && last.first['value'] == 'usda-1') return;
-    for (final row in jsonDecode(seed)) {
-      await putFood(t, Food.from(row), null);
-    }
-    await t.insert('metadata', {
-      'key': 'seed',
-      'value': 'usda-1',
-    }, conflictAlgorithm: ConflictAlgorithm.replace);
-  });
-  return db;
 }
+
+// Keep retired rows for old meal references and favorites, hide them in the library.
+Future<void> applyCatalog(Database db, Json catalog) => db.transaction((
+  t,
+) async {
+  final revision = catalog['revision'] as int;
+  final old = await t.query('metadata', where: 'key=?', whereArgs: ['catalog']);
+  if (old.isNotEmpty && int.parse(old.first['value'] as String) >= revision) {
+    return;
+  }
+  for (final entry in Map<String, dynamic>.from(catalog['changes']).entries) {
+    final key = 'hidden:${entry.key}';
+    if (entry.value == null) {
+      await t.insert('metadata', {
+        'key': key,
+        'value': '1',
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    } else {
+      final food = Food.from(Json.from(entry.value));
+      if (food.id != entry.key || food.category == 'Tự nhập') {
+        throw const Problem('Danh mục không hợp lệ.');
+      }
+      await putFood(t, food, null);
+      await t.delete('metadata', where: 'key=?', whereArgs: [key]);
+    }
+  }
+  await t.insert('metadata', {
+    'key': 'catalog',
+    'value': '$revision',
+  }, conflictAlgorithm: ConflictAlgorithm.replace);
+});
 
 Future<void> putFood(DatabaseExecutor t, Food f, String? owner) async {
   final existing = await t.query('foods', where: 'id=?', whereArgs: [f.id]);
@@ -71,6 +87,8 @@ abstract interface class JournalRepository {
   Future<void> commit(Meal meal, String operation);
   Future<void> remove(Meal meal);
   Future<void> saveFood(Food f);
+  Future<void> saveMenu(FoodMenu menu);
+  Future<void> removeMenu(String id);
   Future<void> favorite(Food f, bool save);
   Future<void> target(String date, Nutrition? value);
   Future<void> preferences(Json patch);
@@ -122,7 +140,7 @@ class LocalJournal implements JournalRepository {
   @override
   Future<Journal> load() => db.transaction((t) async {
     final foods = await t.rawQuery(
-      'SELECT f.*,n.nutrients,s.source FROM foods f JOIN food_nutrients n ON f.id=n.food_id JOIN nutrition_sources s ON f.id=s.id WHERE f.owner_profile_id IS NULL OR f.owner_profile_id=? ORDER BY f.updated_at DESC, f.name',
+      "SELECT f.*,n.nutrients,s.source FROM foods f JOIN food_nutrients n ON f.id=n.food_id JOIN nutrition_sources s ON f.id=s.id WHERE (f.owner_profile_id IS NULL OR f.owner_profile_id=?) AND NOT EXISTS (SELECT 1 FROM metadata WHERE key='hidden:' || f.id) ORDER BY f.updated_at DESC, f.name",
       [profile],
     );
     final entries = <String, List<Entry>>{};
@@ -185,6 +203,10 @@ class LocalJournal implements JournalRepository {
           Food.from({...r, 'values': jsonDecode(r['nutrients'] as String)}),
       ],
       meals,
+      [
+        for (final r in await mine(t, 'menus', orderBy: 'updated_at DESC'))
+          FoodMenu.from(decode(r['snapshot'])),
+      ],
       scans,
       {
         for (final r in await mine(t, 'daily_goals'))
@@ -201,11 +223,16 @@ class LocalJournal implements JournalRepository {
       await mine(t, 'sync_outbox', orderBy: 'created_at'),
     );
   });
+  Future<bool> hasFood(
+    DatabaseExecutor t,
+    String id,
+  ) async => (await t.rawQuery(
+    'SELECT id FROM foods WHERE id=? AND (owner_profile_id IS NULL OR owner_profile_id=?)',
+    [id, profile],
+  )).isNotEmpty;
+
   Future<void> checkFood(DatabaseExecutor t, String id) async {
-    if ((await t.rawQuery(
-      'SELECT id FROM foods WHERE id=? AND (owner_profile_id IS NULL OR owner_profile_id=?)',
-      [id, profile],
-    )).isEmpty) {
+    if (!await hasFood(t, id)) {
       throw const Problem('Món đã bị xóa hoặc thuộc hồ sơ khác.');
     }
   }
@@ -281,15 +308,29 @@ class LocalJournal implements JournalRepository {
       'revision': version + 1,
       'updated_at': now,
     };
+    // An existing entry can retain its snapshot after the catalog food is gone.
+    final detached = <String, String>{};
     if (found.isEmpty) {
       await t.insert('meals', {'id': meal.id, ...values, 'created_at': now});
     } else {
+      if (!remote) {
+        for (final row in await t.query(
+          'meal_items',
+          columns: ['id', 'food_snapshot'],
+          where: 'meal_id=? AND food_id IS NULL',
+          whereArgs: [meal.id],
+        )) {
+          detached[row['id'] as String] = row['food_snapshot'] as String;
+        }
+      }
       await t.update('meals', values, where: 'id=?', whereArgs: [meal.id]);
       await t.delete('meal_items', where: 'meal_id=?', whereArgs: [meal.id]);
     }
     for (final e in meal.items) {
-      if (!remote) {
-        await checkFood(t, e.food.id);
+      final linked = await hasFood(t, e.food.id);
+      final snapshot = jsonEncode(e.food.json);
+      if (!remote && !linked && detached[e.id] != snapshot) {
+        throw const Problem('Món đã bị xóa hoặc thuộc hồ sơ khác.');
       }
       if (e.scan != null &&
           (await t.query(
@@ -300,10 +341,6 @@ class LocalJournal implements JournalRepository {
         throw const Problem('Lần quét không còn tồn tại.');
       }
       final n = e.total;
-      final linked = (await t.rawQuery(
-        'SELECT id FROM foods WHERE id=? AND (owner_profile_id IS NULL OR owner_profile_id=?)',
-        [e.food.id, profile],
-      )).isNotEmpty;
       await t.insert('meal_items', {
         'id': e.id,
         'meal_id': meal.id,
@@ -311,7 +348,7 @@ class LocalJournal implements JournalRepository {
         'food_id': linked ? e.food.id : null,
         'scan_id': e.scan,
         'input_method': e.method,
-        'food_snapshot': jsonEncode(e.food.json),
+        'food_snapshot': snapshot,
         'weight_g': e.grams,
         'kcal': n[0],
         'protein_g': n[1],
@@ -333,6 +370,45 @@ class LocalJournal implements JournalRepository {
     }
     await queue(t, 'meals_${meal.id}', null);
   });
+  @override
+  Future<void> saveMenu(FoodMenu menu) => db.transaction((t) async {
+    for (final dish in menu.dishes) {
+      final other = await t.query(
+        'foods',
+        columns: ['id'],
+        where: 'id=? AND owner_profile_id IS NOT NULL AND owner_profile_id<>?',
+        whereArgs: [dish.food.id, profile],
+      );
+      if (other.isNotEmpty) throw const Problem('Món thuộc hồ sơ khác.');
+    }
+    await applyMenu(t, menu.id, menu);
+    await queue(t, 'menus_${menu.id}', menu.json);
+  });
+
+  @override
+  Future<void> removeMenu(String id) => db.transaction((t) async {
+    await applyMenu(t, id, null);
+    await queue(t, 'menus_$id', null);
+  });
+
+  Future<void> applyMenu(DatabaseExecutor t, String id, FoodMenu? menu) async {
+    if (menu == null) {
+      await t.delete(
+        'menus',
+        where: 'profile_id=? AND id=?',
+        whereArgs: [profile, id],
+      );
+      return;
+    }
+    if (menu.id != id) throw const Problem('Sai mã thực đơn.');
+    await t.insert('menus', {
+      'profile_id': profile,
+      'id': id,
+      'snapshot': jsonEncode(menu.json),
+      'updated_at': now,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
   @override
   Future<void> saveFood(Food f) => db.transaction((t) async {
     await putFood(t, f, profile);

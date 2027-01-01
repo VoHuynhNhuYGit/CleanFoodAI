@@ -47,7 +47,11 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/models/
+    - assets/models/cleanfood.tflite
+    - assets/models/labels.txt
+    - assets/models/labels.json
+    - assets/models/model_metadata.json
+    - assets/models/preprocessing.json
   fonts:
     - family: Roboto
       fonts:

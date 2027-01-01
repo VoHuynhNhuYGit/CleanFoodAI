@@ -302,10 +302,57 @@ class Scan {
   );
 }
 
+class MenuDish {
+  final String type;
+  final Food food;
+  final double grams;
+  MenuDish(this.type, this.food, this.grams) {
+    if (!mealNames.containsKey(type)) throw const Problem('Bữa không hợp lệ.');
+    food.per100.portion(grams);
+  }
+  factory MenuDish.from(Json j) =>
+      MenuDish(j['type'], Food.from(j['food']), (j['grams'] as num).toDouble());
+  Json get json => {'type': type, 'food': food.json, 'grams': grams};
+}
+
+// A template has no date. A dated copy is a plan, never a journal entry.
+class FoodMenu {
+  final String id, name;
+  final String? date;
+  final List<MenuDish> dishes;
+  FoodMenu(this.id, String title, this.date, Iterable<MenuDish> items)
+    : name = title.trim(),
+      dishes = List.unmodifiable(items) {
+    if (name.isEmpty || name.length > 100) {
+      throw const Problem('Nhập tên thực đơn từ 1 đến 100 ký tự.');
+    }
+    if (dishes.isEmpty) throw const Problem('Thêm ít nhất một món.');
+    if (date != null &&
+        (DateTime.tryParse(date!) == null ||
+            day(DateTime.parse(date!)) != date)) {
+      throw const Problem('Ngày thực đơn không hợp lệ.');
+    }
+  }
+  factory FoodMenu.from(Json j) => FoodMenu(j['id'], j['name'], j['date'], [
+    for (final d in j['dishes']) MenuDish.from(d),
+  ]);
+  Json get json => {
+    'id': id,
+    'name': name,
+    'date': date,
+    'dishes': [for (final d in dishes) d.json],
+  };
+  static List<MenuDish> fromMeals(Iterable<Meal> meals) => [
+    for (final m in meals)
+      for (final e in m.items) MenuDish(m.type, e.food, e.grams),
+  ];
+}
+
 class Journal {
   final String profile;
   final List<Food> foods;
   final List<Meal> meals;
+  final List<FoodMenu> menus;
   final List<Scan> scans;
   final Map<String, Nutrition?> goals;
   final Set<String> favorites;
@@ -316,6 +363,7 @@ class Journal {
     this.profile,
     this.foods,
     this.meals,
+    this.menus,
     this.scans,
     this.goals,
     this.favorites,

@@ -38,8 +38,9 @@ Lưu manifest, provenance, nhãn, model Keras, SavedModel, TFLite, metadata và 
 
 ## Danh mục dinh dưỡng
 
-[USDA FoodData Central](https://fdc.nal.usda.gov/download-datasets/) cung cấp dữ liệu cho 57 bản ghi. Tên tiếng Việt, nhóm và mô tả tham chiếu đã biên soạn cho ứng dụng. Các giá trị trong [nutrition.json](../../database/data/nutrition.json) theo thứ tự năng lượng, đạm, carbohydrate và chất béo trên 100 g. Không dùng các giá trị này để khẳng định công thức chính xác của món đã chụp.
+Ứng dụng đã gỡ 57 bản ghi cài sẵn từ [USDA FoodData Central](https://fdc.nal.usda.gov/download-datasets/). [Bảng ánh xạ](../../database/data/mapping.json) mặc định trống. AI vẫn gợi ý tên món. Người dùng chọn món trong thư viện hoặc tự nhập số liệu trên 100 g để tính khẩu phần.
+
+Các bước sau chỉ dùng để tái tạo bộ tham chiếu cũ trên bản làm việc riêng.
 
 - [SR Legacy CSV tháng 4/2018](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip) cho 36 bản ghi. Tái tạo từ thư mục gốc bằng `python database/tool/catalog.py DUONG_DAN_ZIP_SR`.
-- [FNDDS 2021–2023 JSON](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip) bổ sung 21 bản ghi. Chạy tiếp `python database/tool/survey.py DUONG_DAN_ZIP_FNDDS`. Chạy lần lượt cả hai trên bản làm việc riêng vì script ghi lại danh mục. Khi phát hành seed mới, cập nhật phiên bản seed và kiểm tra snapshot cũ.
-- [Bảng ánh xạ](../../database/data/mapping.json) có 18 khóa, 15 khớp chính xác sau khi đổi chữ thường với nhãn model. Mỗi ID đích đều có trong catalog. Nhãn khác cần tìm món thủ công. Ví dụ Pho gợi ý Phở thịt, FDC 2707124 có [77, 5.81, 5.6, 3.33] cho 100 g. Chọn 200 g tương ứng 154 kcal, 11,62 g đạm, 11,2 g carbohydrate và 6,66 g chất béo trước khi làm tròn.
+- [FNDDS 2021–2023 JSON](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip) bổ sung 21 bản ghi. Chạy tiếp `python database/tool/survey.py DUONG_DAN_ZIP_FNDDS`. Script ghi lại cả danh mục và bảng ánh xạ.

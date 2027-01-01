@@ -28,12 +28,14 @@ CleanFoodAI là ứng dụng nhật ký ăn uống bằng tiếng Việt, đư�
 - **Quét món ăn** — Chụp hoặc chọn ảnh, xoay và cắt ảnh, xem tối đa ba gợi ý rồi xác nhận hoặc sửa tên món.
 - **Thư viện món ăn** — Tìm bằng tiếng Việt có dấu hoặc không dấu, lọc theo nhóm, lưu món yêu thích và thêm món riêng.
 - **Nhật ký** — Ghi nhiều món trong một bữa, đổi giờ ăn hoặc khẩu phần. Mỗi lần lưu giữ lại số liệu dinh dưỡng tại thời điểm đó để các cập nhật danh mục sau này không làm thay đổi lịch sử.
+- **Tài khoản** — Đăng ký hoặc đăng nhập bằng email tại Trang chủ hoặc Cá nhân. Mỗi người có thư viện món, nhật ký, lịch sử quét và thực đơn riêng. Hồ sơ khách tách biệt với tài khoản.
+- **Thực đơn** — Tìm món đã ăn theo ngày, lưu thực đơn có tên để dùng lại và lập kế hoạch nhiều bữa cho ngày tới. Kế hoạch không làm tăng tổng năng lượng đã ăn.
 - **Thống kê** — Xem biểu đồ theo ngày, tuần hoặc tháng và so sánh với mục tiêu cá nhân. Khi tính trung bình, ứng dụng chỉ tính những ngày có dữ liệu.
 - **Tiện ích** — Đặt giờ nhắc bữa ăn, chuyển giao diện sáng hoặc tối và xuất nhật ký ra CSV.
 
 ## Chạy nhanh
 
-Cần Git, Flutter và Chrome. Dự án đã được kiểm thử với **Flutter 3.41.9** và **Dart 3.11.5**. Model và danh mục món ăn đã có trong kho mã. Bạn có thể chạy chế độ khách ngay mà không cần tài khoản Firebase hay môi trường Python.
+Cần Git, Flutter và Chrome. Dự án đã được kiểm thử với **Flutter 3.41.9** và **Dart 3.11.5**. Model đã có trong kho mã. Bạn có thể chạy chế độ khách ngay mà không cần tài khoản Firebase hay môi trường Python.
 
 ```bash
 git clone https://github.com/VoHuynhNhuYGit/CleanFoodAI.git
@@ -44,19 +46,29 @@ flutter run -d chrome
 
 Để chạy trên Android, mở máy ảo hoặc kết nối điện thoại, dùng `flutter devices` để xem mã thiết bị rồi chạy `flutter run -d <device-id>` từ thư mục `frontend/`.
 
+### Đăng nhập và thực đơn cá nhân
+
+Với cấu hình Firebase Web ở `frontend/.env`, chạy `.\run-web.cmd` từ gốc dự án trên Windows và mở [CleanFoodAI](http://localhost:8712). Xem [hướng dẫn cấu hình](SETUP.md#tài-khoản-cá-nhân). Bản chạy không có cấu hình Firebase vẫn dùng được ở chế độ khách.
+
+1. Chọn **Đăng nhập → Tạo tài khoản mới** hoặc nhập email và mật khẩu đã đăng ký. Để dùng trên thiết bị khác, bật **Cá nhân → Đồng bộ dữ liệu** trên cả hai thiết bị.
+2. Mở **Thực đơn → Lịch sử ăn uống** để tìm món và xem từng ngày. Chọn **Lưu thực đơn** để đặt tên cho các bữa trong ngày hoặc vào **Đã lưu → Tạo thực đơn** để tự chọn món.
+3. Chọn **Lên kế hoạch**, chọn ngày, điều chỉnh món và khẩu phần rồi **Lưu kế hoạch**. Khi đã ăn, chọn **Ghi vào nhật ký** ở cạnh món, kiểm tra thông tin rồi **Lưu bữa ăn**.
+
+### Trang quản trị
+
+Trên Windows, chạy `./admin-demo.cmd` từ thư mục gốc, chờ mật khẩu thử nghiệm hiện trong Terminal rồi mở [trang quản trị cục bộ](http://127.0.0.1:5000/admin). Xem [hướng dẫn quản trị](SETUP.md#trang-quản-trị) về môi trường, phân quyền và cách chạy lại. Bản Guest thuần túy không kết nối được trang này.
+
 ### Thử ghi bữa ăn đầu tiên
 
-1. Tại **Trang chủ**, chọn **Thêm món** và tìm `pho thit`.
-2. Chọn **Phở thịt** → **Chọn khẩu phần** → **200 g**.
+1. Tại **Trang chủ**, chọn **Thêm món** → **Tạo món**.
+2. Nhập tên và số liệu dinh dưỡng trên 100 g. Chọn **Lưu món** rồi nhập khối lượng đã ăn.
 3. Kiểm tra kết quả, chọn loại bữa rồi nhấn **Lưu bữa ăn**. Mở **Nhật ký** và **Thống kê** để xem số liệu vừa ghi.
-
-Với [bản ghi tham chiếu FDC 2707124](database/data/nutrition.json), 100 g phở thịt cung cấp 77 kcal. Khẩu phần 200 g trong ví dụ trên tương ứng **154 kcal**. Kết quả thực tế có thể khác tùy công thức và lượng nguyên liệu.
 
 ## AI, dữ liệu và quyền riêng tư
 
-**Nhận diện trên thiết bị.** Ứng dụng dùng [Google AIY Food V1](https://www.kaggle.com/models/google/aiy/tfLite/vision-classifier-food-v1/1) qua TensorFlow Lite trên Android và MediaPipe trên Web. Ảnh được xử lý ngay trên thiết bị hoặc trong trình duyệt. AI gợi ý tên món, còn khối lượng do người dùng nhập. Dự án chưa có kết quả đánh giá độ chính xác trên tập ảnh món Việt.
+**Nhận diện trên thiết bị.** Ứng dụng dùng CleanFood 103 (224 × 224, RGB Float32) qua TensorFlow Lite trên Android và TFLite WebAssembly trên Web. Ảnh được xử lý ngay trên thiết bị hoặc trong trình duyệt. AI gợi ý tên món, còn khối lượng do người dùng nhập. Dự án chưa có kết quả đánh giá độ chính xác trên tập ảnh món Việt.
 
-**Nguồn dinh dưỡng.** Thư viện ban đầu gồm 57 bản ghi từ [USDA FoodData Central](https://fdc.nal.usda.gov/). Khi nhãn AI chưa có dữ liệu tương ứng, bạn có thể tìm món khác hoặc tự nhập. Xem [nguồn dữ liệu, giới hạn của model và quy trình huấn luyện](ai/reports/EVALUATION.md).
+**Nguồn dinh dưỡng.** Thư viện khách mới bắt đầu trống. Bạn có thể tự nhập món hoặc chọn món do quản trị viên công bố khi có kết nối Firebase. Khi nâng cấp, ứng dụng gỡ 57 món USDA có sẵn và giữ nguyên số liệu của bữa đã ghi. Xem [giới hạn của model và quy trình huấn luyện](ai/reports/EVALUATION.md).
 
 **Lưu trữ.** Chế độ khách lưu nhật ký trên máy. Lịch sử quét, ảnh thu nhỏ và đồng bộ đều mặc định tắt. Bạn có thể xóa lịch sử quét mà vẫn giữ các bữa đã lưu. Trên Web, xóa dữ liệu trang có thể làm mất nhật ký cục bộ. Hãy xuất CSV trước khi xóa nếu cần giữ một bản sao.
 

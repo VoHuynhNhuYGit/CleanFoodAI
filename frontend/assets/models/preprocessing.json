@@ -1,0 +1,23 @@
+{
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "input_dtype": "float32",
+  "range": [
+    0,
+    255
+  ],
+  "color": "RGB",
+  "orientation": "EXIF",
+  "resize": "center square crop then bilinear",
+  "output_shape": [
+    1,
+    103
+  ],
+  "output": "softmax",
+  "index_base": 0,
+  "mode": "full"
+}

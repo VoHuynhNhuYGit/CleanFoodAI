@@ -74,6 +74,12 @@ class HomeView extends StatelessWidget {
                           icon: const Icon(Icons.add),
                           label: const Text('Thêm món'),
                         ),
+                        if (m.account.isEmpty && m.cloud.active)
+                          TextButton.icon(
+                            onPressed: () => login(c, m),
+                            icon: const Icon(Icons.login_rounded),
+                            label: const Text('Đăng nhập'),
+                          ),
                       ],
                     ),
                     gap(6),
@@ -230,7 +236,7 @@ class HomeView extends StatelessWidget {
           spacing: 10,
           runSpacing: 8,
           children: [
-            for (final i in [3, 5, 6])
+            for (final i in [8, 3, 5, 6])
               ActionChip(
                 avatar: Icon(destinations[i].$3, size: 18),
                 label: Text(destinations[i].$2),

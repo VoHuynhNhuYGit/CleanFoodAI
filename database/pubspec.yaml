@@ -10,5 +10,6 @@ dependencies:
   sqflite: ^2.4.2+1
 flutter:
   assets:
-    - data/
+    - data/schema.sql
+    - data/mapping.json
     - migrations/

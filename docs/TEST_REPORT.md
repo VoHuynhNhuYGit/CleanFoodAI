@@ -1,4 +1,32 @@
-# Kết quả xác minh · 15/12/2026
+# Kết quả xác minh
+
+## Đăng nhập và thực đơn riêng · 01/01/2027
+
+- Windows, Flutter Web và SQLite v4. `flutter analyze --no-pub` không báo lỗi. `flutter test --no-pub` đạt 13/13. [Kiểm thử tài khoản](../frontend/test/account_menu_test.dart) chuyển qua khách và hai tài khoản, kiểm tra kết quả ghi đến muộn, tách món, nhật ký, thực đơn, kế hoạch và hàng đợi đồng bộ. [Kiểm thử giao diện](../frontend/test/ui_test.dart) kiểm tra kế hoạch ngày mai và mở khẩu phần 200 g từ thực đơn đã lưu mà chưa ghi bữa.
+- Firebase Emulator đạt 5/5 kiểm thử Node với Auth, Firestore Rules và Functions. Đã kiểm tra từ chối UID khác, kiểm tra dữ liệu thực đơn, ngày sai, khẩu phần sai, xóa và xung đột. Node cục bộ là 24, runtime đích là 22.
+- [Kiểm thử Chrome](../frontend/tool/account_smoke.cjs) với Emulator đã đăng ký hai tài khoản, lưu bữa và kế hoạch, đổi tài khoản, xác nhận thư viện riêng, đăng nhập lại, tải lại trang và đồng bộ sang ngữ cảnh trình duyệt mới.
+- Build Web với cấu hình client trong `frontend/.env` thành công. Kiểm tra nút đăng nhập ở kích thước 390 × 850. Chưa thử tài khoản thật, chưa triển khai backend hoặc kiểm tra Android và iOS cho thay đổi này.
+
+## Bỏ danh mục cài sẵn · 01/01/2027
+
+- Trên Windows, `flutter test --no-pub` đạt 11/11 và `flutter analyze --no-pub` không báo lỗi. [Kiểm thử SQLite](../frontend/test/sync_test.dart) nâng dữ liệu cũ lên v3, giữ món tự nhập trùng tên, lịch sử quét và bữa đã lưu. Sửa khẩu phần từ 200 g xuống 100 g rồi mở lại cho kết quả 77 kcal thay vì 154 kcal.
+- Chạy [migration 003](../database/migrations/003.sql) trên SQLite tạm chứa toàn bộ danh mục cũ đã gỡ đủ 57 món, nguồn và số liệu liên quan.
+- Build Web thành công. [Kiểm thử Chrome](../frontend/tool/web_smoke.cjs) bắt đầu với thư viện trống, quét ảnh, tạo món, lưu 200 g và kiểm tra 154 kcal trong nhật ký, thống kê và sau khi tải lại.
+- Chưa chạy bản cập nhật trên Android, iOS hoặc Firebase thật.
+
+## Trang quản trị · 22/12/2026
+
+Đã kiểm tra bản Web kết nối `demo-cleanfoodai` trên Windows. Xem [hướng dẫn chạy](../SETUP.md#trang-quản-trị).
+
+| Phạm vi | Kết quả | Nội dung |
+| --- | --- | --- |
+| Flutter | Đạt | Phân tích tĩnh không báo vấn đề, build Web thành công, 8/8 bài qua. [Kiểm thử quản trị](../frontend/test/admin_test.dart) gồm 360, 390, 768, 920, 1280 px, tìm kiếm, hủy, khóa, mở khóa và bảo toàn bữa đã lưu khi danh mục đổi. |
+| Firebase Emulator | 4/4 đạt | Kiểm tra quyền truy cập, từ chối quyền đã thu hồi, chặn tài khoản bị khóa, bảo vệ quản trị viên, kiểm tra revision danh mục, gửi và rút phản hồi, hồi quy đồng bộ và xóa tài khoản. |
+| Chrome | Đạt | [Playwright](../frontend/tool/admin_smoke.cjs) đăng nhập từ /admin, kiểm tra người dùng mẫu, mở danh mục và xem tab phản hồi trống. |
+
+Máy dùng Node.js 24, runtime đích là 22. Chưa triển khai lên Firebase thật, chưa thử script phân quyền với tài khoản thật hay kiểm thử thay đổi quản trị trên Android. Kiểm thử các thao tác ghi dùng widget và Emulator riêng.
+
+## Bản trước · 15/12/2026
 
 Bản 1.0.0+1 phát triển trên Windows với Flutter 3.41.9, Dart 3.11.5. Các bài chạy sau kiểm tra từng phạm vi riêng. Xem [cách chạy lại](../SETUP.md).
 

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:sqflite/sqflite.dart';
+import '../test/food_fixture.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -29,7 +30,9 @@ void main() {
       await repo.remember(
         Scan(id, modelVersion, now, output, null, null, jpeg),
       );
-      final food = catalog.firstWhere((f) => f.id == '2707124');
+      expect(catalog, isEmpty);
+      final food = personalFood();
+      await repo.saveFood(food);
       await repo.confirm(id, food);
       expect((await repo.load()).meals, isEmpty);
       final item = Entry(uid(), op, food, 200, 'scan', id);

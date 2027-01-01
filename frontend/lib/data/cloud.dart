@@ -13,10 +13,53 @@ const project = String.fromEnvironment('FIREBASE_PROJECT_ID');
 class Cloud {
   bool active = false;
   FirebaseAuth get auth => FirebaseAuth.instance;
+  late final Stream<User?> sessions = auth.authStateChanges();
+  Stream<String> get accountChanges =>
+      sessions.map((user) => user?.uid ?? '').distinct();
   FirebaseFirestore get db => FirebaseFirestore.instance;
   FirebaseFunctions get server => FirebaseFunctions.instance;
   String get uid => active ? auth.currentUser?.uid ?? '' : '';
   String get email => active ? auth.currentUser?.email ?? '' : '';
+  bool admin = false;
+  Future<bool> checkAdmin({bool refresh = false}) async {
+    admin = false;
+    if (uid.isEmpty) return false;
+    final user = auth.currentUser!;
+    try {
+      final token = await user.getIdTokenResult(refresh);
+      admin = uid == user.uid && token.claims?['admin'] == true;
+    } catch (_) {
+      return false;
+    }
+    return admin;
+  }
+
+  Future<Json> request(String method, [Json data = const {}]) async {
+    if (uid.isEmpty) throw const Problem('Vui lòng đăng nhập lại.');
+    try {
+      final result = await server.httpsCallable(method).call(data);
+      return Json.from(result.data);
+    } on FirebaseFunctionsException catch (e) {
+      throw Problem(switch (e.code) {
+        'unauthenticated' ||
+        'permission-denied' => 'Không có quyền truy cập. Hãy đăng nhập lại.',
+        'aborted' => 'Danh mục vừa thay đổi. Hãy đóng và tải lại.',
+        'failed-precondition' => 'Không thể thay đổi tài khoản này.',
+        'invalid-argument' => 'Kiểm tra lại thông tin đã nhập.',
+        _ => 'Chưa xác nhận được kết quả. Hãy tải lại và kiểm tra kết nối.',
+      });
+    }
+  }
+
+  Future<int> refreshCatalog(Database local) async {
+    final doc = await db
+        .doc('public/catalog')
+        .get(const GetOptions(source: Source.server));
+    if (!doc.exists) return 0;
+    await applyCatalog(local, doc.data()!);
+    return doc.get('revision') as int;
+  }
+
   Future<void> init() async {
     if (active || (!emulator && project.isEmpty)) return;
     try {
@@ -69,10 +112,16 @@ class Cloud {
       } else {
         await auth.signInWithEmailAndPassword(email: email, password: pass);
       }
-    } on FirebaseAuthException {
-      throw const Problem(
-        'Chưa xác thực được. Kiểm tra email, mật khẩu và kết nối.',
-      );
+    } on FirebaseAuthException catch (e) {
+      throw Problem(switch (e.code) {
+        'invalid-email' => 'Email chưa hợp lệ.',
+        'weak-password' => 'Hãy chọn mật khẩu mạnh hơn.',
+        'email-already-in-use' =>
+          'Email này đã có tài khoản. Hãy đăng nhập hoặc đặt lại mật khẩu.',
+        'too-many-requests' => 'Bạn đã thử quá nhiều lần. Hãy thử lại sau.',
+        'network-request-failed' => 'Kiểm tra kết nối mạng rồi thử lại.',
+        _ => 'Chưa xác thực được. Kiểm tra email và mật khẩu.',
+      });
     }
   }
 
@@ -86,7 +135,7 @@ class Cloud {
   }
 
   Future<void> enable(LocalJournal r, Journal j) async {
-    if (uid != r.account || uid.isEmpty) {
+    if (uid != r.account || uid.isEmpty || j.profile != r.profile) {
       throw const Problem('Vui lòng đăng nhập lại.');
     }
     await r.db.transaction((t) async {
@@ -115,6 +164,9 @@ class Cloud {
       for (final m in j.meals) {
         await add('meals_${m.id}', r.cloudMeal(m));
       }
+      for (final menu in j.menus) {
+        await add('menus_${menu.id}', menu.json);
+      }
       for (final g in j.goals.entries) {
         await add('goals_${g.key}', {'values': g.value?.values});
       }
@@ -133,7 +185,9 @@ class Cloud {
   Future<void> sync(LocalJournal r, {bool force = false}) async {
     final owner = r.account;
     Future<bool> allowed() async =>
-        uid.isNotEmpty && uid == owner && (await r.prefs(r.db))['sync'] == true;
+        owner.isNotEmpty &&
+        (await r.prefs(r.db))['sync'] == true &&
+        uid == owner;
     if (!await allowed()) return;
     final rows = await r.mine(r.db, 'sync_outbox', orderBy: 'created_at');
     for (final row in rows) {
@@ -149,6 +203,7 @@ class Cloud {
       }
       try {
         final result = await server.httpsCallable('mutate').call({
+          'owner': owner,
           'id': row['id'],
           'key': row['entity'],
           'base': row['base_revision'],
@@ -204,6 +259,7 @@ class Cloud {
     for (final collection in [
       'customFoods',
       'meals',
+      'menus',
       'goals',
       'favorites',
       'settings',
@@ -237,7 +293,9 @@ class Cloud {
     if (data == null || uid != r.account) {
       throw const Problem('Chưa lấy được phiên bản mới nhất.');
     }
-    if (local && data['deleted'] == true && parts.first == 'meals') {
+    if (local &&
+        data['deleted'] == true &&
+        ['meals', 'menus'].contains(parts.first)) {
       throw const Problem(
         'Bản trên đám mây đã bị xóa. Chọn bản đám mây để xác nhận.',
       );
@@ -336,7 +394,11 @@ Future<void> reconcile(
         await r.writeMeal(t, Meal.from(value), remote: true);
       }
     case 'favorites':
+      // Old accounts may still reference a food removed from the catalog.
+      if (value != null && !await r.hasFood(t, id)) return;
       await r.applyFavorite(t, id, value != null);
+    case 'menus':
+      await r.applyMenu(t, id, value == null ? null : FoodMenu.from(value));
     case 'customFoods':
       if (value != null) await putFood(t, Food.from(value), r.profile);
     case 'goals':
