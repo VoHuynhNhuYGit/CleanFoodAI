@@ -230,6 +230,85 @@ Widget tile(IconData icon, String label, VoidCallback onTap) => ListTile(
   trailing: const Icon(Icons.chevron_right),
   onTap: onTap,
 );
+
+class _GoogleLogin extends StatefulWidget {
+  final Cloud cloud;
+  const _GoogleLogin(this.cloud);
+
+  @override
+  State<_GoogleLogin> createState() => _GoogleLoginState();
+}
+
+class _GoogleLoginState extends State<_GoogleLogin> {
+  bool busy = false;
+  String? error;
+
+  Future<void> signIn() async {
+    if (busy) return;
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    try {
+      await widget.cloud.signInWithGoogle();
+    } catch (e) {
+      error = explain(e);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      OutlinedButton.icon(
+        onPressed: busy ? null : signIn,
+        style: OutlinedButton.styleFrom(
+          backgroundColor: Colors.white,
+          foregroundColor: const Color(0xff1f1f1f),
+          side: const BorderSide(color: Color(0xff747775)),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        ),
+        icon: busy
+            ? const SizedBox.square(
+                dimension: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Image.asset(
+                'assets/google_g.png',
+                width: 20,
+                height: 20,
+                excludeFromSemantics: true,
+              ),
+        label: Text(busy ? 'Đang xác thực…' : 'Tiếp tục với Google'),
+      ),
+      if (error != null) ...[
+        gap(8),
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            error!,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+        ),
+      ],
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(
+          children: [
+            const Expanded(child: Divider()),
+            gap(12),
+            sub(context, 'hoặc dùng email'),
+            gap(12),
+            const Expanded(child: Divider()),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
 void login(BuildContext c, JournalModel m) {
   int mode = 0;
   String email = '', password = '', confirmation = '';
@@ -248,6 +327,7 @@ void login(BuildContext c, JournalModel m) {
                 : 'Mỗi tài khoản có nhật ký và thực đơn riêng trên máy. Để dùng trên nhiều thiết bị, bật đồng bộ ở mục Cá nhân. Dữ liệu khách vẫn được giữ riêng.',
           ),
           gap(),
+          if (mode != 2 && m.cloud.googleAvailable) _GoogleLogin(m.cloud),
           TextField(
             keyboardType: TextInputType.emailAddress,
             autofillHints: const [AutofillHints.email],
@@ -339,6 +419,7 @@ void login(BuildContext c, JournalModel m) {
 
 void deleteUser(BuildContext c, JournalModel m) {
   String pass = '';
+  final google = m.cloud.usesGoogle;
   sheet(
     c,
     'Xóa tài khoản',
@@ -349,11 +430,16 @@ void deleteUser(BuildContext c, JournalModel m) {
             'Xóa vĩnh viễn hồ sơ tài khoản trên máy này, bản sao đám mây và thông tin đăng nhập. Hồ sơ khách được giữ nguyên.',
           ),
           gap(),
-          TextField(
-            obscureText: true,
-            decoration: const InputDecoration(labelText: 'Xác nhận mật khẩu'),
-            onChanged: (s) => pass = s,
-          ),
+          if (google)
+            const Text(
+              'Sau khi xác nhận, hãy chọn lại đúng tài khoản Google để tiếp tục.',
+            )
+          else
+            TextField(
+              obscureText: true,
+              decoration: const InputDecoration(labelText: 'Xác nhận mật khẩu'),
+              onChanged: (s) => pass = s,
+            ),
           gap(),
           Submit('Xóa vĩnh viễn', () async {
             if (!await ask(

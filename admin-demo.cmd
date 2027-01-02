@@ -9,7 +9,8 @@ if not exist backend\functions\node_modules\.bin\firebase.cmd (
 pushd frontend
 call flutter pub get
 if errorlevel 1 exit /b 1
-call flutter build web --no-pub --dart-define=FIREBASE_EMULATOR=true --no-web-resources-cdn --no-wasm-dry-run
+rem FlutterFire restores the Auth Emulator connection on reload in debug builds.
+call flutter build web --debug --no-pub --dart-define=FIREBASE_EMULATOR=true --no-web-resources-cdn --no-wasm-dry-run
 if errorlevel 1 exit /b 1
 popd
 call backend\functions\node_modules\.bin\firebase.cmd emulators:exec --project demo-cleanfoodai --only "auth,firestore,functions,hosting" "node backend/functions/scripts/demo-admin.js --serve"

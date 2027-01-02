@@ -169,6 +169,7 @@ class _AdminLoginState extends State<_AdminLogin> {
   @override
   Widget build(BuildContext c) => Column(
     children: [
+      if (widget.m.cloud.googleAvailable) _GoogleLogin(widget.m.cloud),
       TextField(
         keyboardType: TextInputType.emailAddress,
         autofillHints: const [AutofillHints.email],

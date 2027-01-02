@@ -35,7 +35,7 @@ flutter run -d web-server --web-hostname=localhost --web-port=8712 --dart-define
 
 Chọn **Cá nhân → Đăng nhập hoặc đăng ký**. Khi đăng xuất, ứng dụng quay về hồ sơ khách và giữ dữ liệu tài khoản trên thiết bị. Lưu trên máy là mặc định. Nếu cần dùng nhiều thiết bị, bật **Đồng bộ dữ liệu** trong tài khoản trên từng thiết bị. Đợi báo **Đã đồng bộ** trước khi chuyển máy. Nhật ký, thực đơn đã lưu và kế hoạch sẽ đi theo tài khoản. Lịch sử quét và ảnh chỉ lưu cục bộ khi được bật.
 
-Đồng bộ cần triển khai bản Functions và Firestore Rules tương ứng trong kho mã trước khi cập nhật client. Phiên bản mới kiểm tra UID của yêu cầu ghi và hỗ trợ nhóm `menus`. Khi thử với Emulator, dùng [cấu hình thử nghiệm](#firebase-emulator-tùy-chọn) riêng.
+Để dùng **Tiếp tục với Google**, xem [cấu hình Google theo nền tảng](DEPLOYMENT.md#đăng-nhập-google). Đồng bộ cần triển khai bản Functions và Firestore Rules tương ứng trong kho mã trước khi cập nhật client. Phiên bản mới kiểm tra UID của yêu cầu ghi và hỗ trợ nhóm `menus`. Khi thử với Emulator, dùng [cấu hình thử nghiệm](#firebase-emulator-tùy-chọn) riêng.
 
 ## Thử luồng Guest
 
@@ -122,6 +122,7 @@ Script chỉ chấp nhận localhost hoặc 127.0.0.1. Biến APP_URL cho phép 
 $env:NODE_PATH = "$PWD\build\materials\node_modules"
 $env:APP_URL = "http://127.0.0.1:5000/"
 node frontend/tool/account_smoke.cjs
+node frontend/tool/google_auth_smoke.cjs
 Remove-Item Env:APP_URL
 ```
 

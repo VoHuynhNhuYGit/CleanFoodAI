@@ -3,15 +3,40 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sqflite/sqflite.dart';
 import '../domain/models.dart';
 import 'repository.dart';
 
 const emulator = bool.fromEnvironment('FIREBASE_EMULATOR');
 const project = String.fromEnvironment('FIREBASE_PROJECT_ID');
+const _googleServerId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+const _googleIosId = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
 
 class Cloud {
   bool active = false;
+  bool _authenticating = false;
+  bool get googleAvailable =>
+      active &&
+      (kIsWeb ||
+          (_googleServerId.isNotEmpty &&
+              (defaultTargetPlatform == TargetPlatform.android ||
+                  (defaultTargetPlatform == TargetPlatform.iOS &&
+                      _googleIosId.isNotEmpty))));
+  bool get usesGoogle =>
+      active &&
+      (auth.currentUser?.providerData.any(
+            (provider) => provider.providerId == 'google.com',
+          ) ??
+          false);
+
+  // The native SDK must be initialized only once, even across account changes.
+  static final _googleReady = GoogleSignIn.instance.initialize(
+    serverClientId: _googleServerId,
+    clientId: defaultTargetPlatform == TargetPlatform.iOS ? _googleIosId : null,
+  );
   FirebaseAuth get auth => FirebaseAuth.instance;
   late final Stream<User?> sessions = auth.authStateChanges();
   Stream<String> get accountChanges =>
@@ -98,40 +123,130 @@ class Cloud {
     }
   }
 
-  Future<void> logIn(int mode, String email, String pass) async {
+  Future<void> _authenticate(Future<void> Function() action) async {
     if (!active) {
       throw const Problem('Cần cấu hình Firebase để sử dụng tài khoản.');
     }
+    if (_authenticating) {
+      throw const Problem('Đang xác thực. Vui lòng chờ.');
+    }
+    _authenticating = true;
     try {
-      if (mode == 2) {
-        await auth.sendPasswordResetEmail(email: email);
-        return;
-      }
-      if (mode == 1) {
-        await auth.createUserWithEmailAndPassword(email: email, password: pass);
+      await action();
+    } finally {
+      _authenticating = false;
+    }
+  }
+
+  Future<void> signInWithGoogle() => _authenticate(() => _googleAuth());
+
+  Future<void> _googleAuth({User? reauthenticate}) async {
+    if (!googleAvailable) {
+      throw const Problem('Chưa cấu hình đăng nhập Google trên thiết bị này.');
+    }
+    try {
+      if (kIsWeb) {
+        final provider = GoogleAuthProvider()
+          ..setCustomParameters({'prompt': 'select_account'});
+        if (reauthenticate == null) {
+          await auth.signInWithPopup(provider);
+        } else {
+          await reauthenticate.reauthenticateWithPopup(provider);
+        }
       } else {
-        await auth.signInWithEmailAndPassword(email: email, password: pass);
+        await _googleReady;
+        final account = await GoogleSignIn.instance.authenticate();
+        final token = account.authentication.idToken;
+        if (token == null) {
+          throw const Problem('Chưa xác minh được tài khoản Google.');
+        }
+        final credential = GoogleAuthProvider.credential(idToken: token);
+        if (reauthenticate == null) {
+          await auth.signInWithCredential(credential);
+        } else {
+          await reauthenticate.reauthenticateWithCredential(credential);
+        }
       }
+    } on GoogleSignInException catch (e) {
+      throw Problem(switch (e.code) {
+        GoogleSignInExceptionCode.canceled => 'Đã hủy xác thực Google.',
+        GoogleSignInExceptionCode.clientConfigurationError ||
+        GoogleSignInExceptionCode.providerConfigurationError =>
+          'Cấu hình đăng nhập Google trên thiết bị chưa hợp lệ.',
+        _ => 'Không thể mở Google. Hãy thử lại.',
+      });
     } on FirebaseAuthException catch (e) {
       throw Problem(switch (e.code) {
-        'invalid-email' => 'Email chưa hợp lệ.',
-        'weak-password' => 'Hãy chọn mật khẩu mạnh hơn.',
-        'email-already-in-use' =>
-          'Email này đã có tài khoản. Hãy đăng nhập hoặc đặt lại mật khẩu.',
-        'too-many-requests' => 'Bạn đã thử quá nhiều lần. Hãy thử lại sau.',
+        'popup-closed-by-user' ||
+        'cancelled-popup-request' => 'Đã hủy xác thực Google.',
+        'popup-blocked' =>
+          'Hãy cho phép cửa sổ bật lên trên trang này rồi thử lại.',
+        'unauthorized-domain' =>
+          'Tên miền này chưa được phép đăng nhập Google.',
+        'operation-not-allowed' => 'Dự án chưa bật đăng nhập Google.',
+        'account-exists-with-different-credential' =>
+          'Email này đã đăng ký bằng phương thức khác. Hãy đăng nhập theo cách cũ.',
+        'user-mismatch' => 'Hãy chọn đúng tài khoản Google đang đăng nhập.',
+        'user-disabled' => 'Tài khoản đã bị khóa.',
         'network-request-failed' => 'Kiểm tra kết nối mạng rồi thử lại.',
-        _ => 'Chưa xác thực được. Kiểm tra email và mật khẩu.',
+        _ => 'Chưa xác thực được với Google. Hãy thử lại.',
       });
     }
   }
 
-  Future<void> logout() => auth.signOut();
+  Future<void> logIn(int mode, String email, String pass) =>
+      _authenticate(() async {
+        try {
+          if (mode == 2) {
+            await auth.sendPasswordResetEmail(email: email);
+            return;
+          }
+          if (mode == 1) {
+            await auth.createUserWithEmailAndPassword(
+              email: email,
+              password: pass,
+            );
+          } else {
+            await auth.signInWithEmailAndPassword(email: email, password: pass);
+          }
+        } on FirebaseAuthException catch (e) {
+          throw Problem(switch (e.code) {
+            'invalid-email' => 'Email chưa hợp lệ.',
+            'weak-password' => 'Hãy chọn mật khẩu mạnh hơn.',
+            'email-already-in-use' =>
+              'Email này đã có tài khoản. Hãy đăng nhập hoặc đặt lại mật khẩu.',
+            'too-many-requests' => 'Bạn đã thử quá nhiều lần. Hãy thử lại sau.',
+            'network-request-failed' => 'Kiểm tra kết nối mạng rồi thử lại.',
+            _ => 'Chưa xác thực được. Kiểm tra email và mật khẩu.',
+          });
+        }
+      });
+
+  Future<void> logout() async {
+    try {
+      if (!kIsWeb && googleAvailable && usesGoogle) {
+        await _googleReady;
+        await GoogleSignIn.instance.signOut();
+      }
+    } on GoogleSignInException {
+      // A native session cleanup failure must not keep Firebase signed in.
+    } finally {
+      await auth.signOut();
+    }
+  }
+
   Future<void> erase(String password) async {
-    await auth.currentUser!.reauthenticateWithCredential(
-      EmailAuthProvider.credential(email: email, password: password),
-    );
+    final user = auth.currentUser!;
+    if (usesGoogle) {
+      await _authenticate(() => _googleAuth(reauthenticate: user));
+    } else {
+      await user.reauthenticateWithCredential(
+        EmailAuthProvider.credential(email: email, password: password),
+      );
+    }
+    if (uid != user.uid) throw const Problem('Phiên đăng nhập đã thay đổi.');
     await server.httpsCallable('eraseAccount').call();
-    await auth.signOut();
+    await logout();
   }
 
   Future<void> enable(LocalJournal r, Journal j) async {

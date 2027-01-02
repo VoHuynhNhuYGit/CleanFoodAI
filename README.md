@@ -50,7 +50,7 @@ flutter run -d chrome
 
 Với cấu hình Firebase Web ở `frontend/.env`, chạy `.\run-web.cmd` từ gốc dự án trên Windows và mở [CleanFoodAI](http://localhost:8712). Xem [hướng dẫn cấu hình](SETUP.md#tài-khoản-cá-nhân). Bản chạy không có cấu hình Firebase vẫn dùng được ở chế độ khách.
 
-1. Chọn **Đăng nhập → Tạo tài khoản mới** hoặc nhập email và mật khẩu đã đăng ký. Để dùng trên thiết bị khác, bật **Cá nhân → Đồng bộ dữ liệu** trên cả hai thiết bị.
+1. Chọn **Đăng nhập → Tiếp tục với Google** trên [bản đã cấu hình Google](DEPLOYMENT.md#đăng-nhập-google), hoặc đăng ký và đăng nhập bằng email, mật khẩu. Để dùng trên thiết bị khác, bật **Cá nhân → Đồng bộ dữ liệu** trên cả hai thiết bị.
 2. Mở **Thực đơn → Lịch sử ăn uống** để tìm món và xem từng ngày. Chọn **Lưu thực đơn** để đặt tên cho các bữa trong ngày hoặc vào **Đã lưu → Tạo thực đơn** để tự chọn món.
 3. Chọn **Lên kế hoạch**, chọn ngày, điều chỉnh món và khẩu phần rồi **Lưu kế hoạch**. Khi đã ăn, chọn **Ghi vào nhật ký** ở cạnh món, kiểm tra thông tin rồi **Lưu bữa ăn**.
 

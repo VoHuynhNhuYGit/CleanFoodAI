@@ -14,7 +14,7 @@ Phía trên là số tài khoản, tài khoản đã khóa, bữa đã đồng b
 | --- | --- | --- |
 | S01 | Mở ứng dụng | Thương hiệu, tiến độ khởi tạo, thử lại khi mở DB lỗi |
 | S02 | Trang chủ lần đầu hoặc Cá nhân → Hướng dẫn | Giới thiệu có thể bỏ qua, tùy chọn đặt mục tiêu. Không xin quyền trong lúc hướng dẫn |
-| S03–S05 | Cá nhân → Đăng nhập hoặc đăng ký | Đổi chế độ đăng nhập, tạo tài khoản, đặt lại mật khẩu trong cùng hộp thoại khi Firebase đã cấu hình |
+| S03–S05 | Cá nhân → Đăng nhập hoặc đăng ký | Tiếp tục với Google hoặc dùng email và mật khẩu. Ẩn nút Google khi đặt lại mật khẩu. Nếu hủy chọn tài khoản, giữ nguyên biểu mẫu và hồ sơ khách. |
 | S06 | Trang chủ / | Ngày chọn, quét hoặc nhập, kcal và macro đã lưu, mục tiêu, bữa gần đây, phím tắt |
 | S07–S10 | /scan | Chọn ảnh hoặc mở camera → xem trước, xoay, cắt vuông → phân tích trên máy → chọn gợi ý hoặc tìm tay. Hủy bỏ qua kết quả cũ |
 | S11, S15, S17 | Hộp thoại dùng chung từ nhận diện, thư viện, lịch sử hoặc nhật ký | Nhập g, xem số liệu thay đổi tức thì, chọn bữa và thời điểm, ghi chú, xác nhận dữ liệu thiếu. Sửa giờ của bữa ảnh hưởng tất cả món của bữa |

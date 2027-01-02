@@ -37,6 +37,7 @@ dependencies:
   web: ^1.1.1
   flutter_localizations:
     sdk: flutter
+  google_sign_in: 7.2.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -47,6 +48,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/google_g.png
     - assets/models/cleanfood.tflite
     - assets/models/labels.txt
     - assets/models/labels.json

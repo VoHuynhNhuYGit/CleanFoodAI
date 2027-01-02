@@ -11,6 +11,15 @@ Bản mặc định chạy Guest. Quy trình dưới đây tách bản thử n�
 
 Nếu log vẫn gọi `bash scripts/vercel-build.sh`, kiểm tra mã commit của deployment và tắt Build Command Override cũ trong Vercel. Lệnh hiện tại là `node vercel-build.cjs`. Để thử từ thư mục gốc với Node.js 22, chạy `node --env-file=frontend/.env vercel-build.cjs`.
 
+## Đăng nhập Google
+
+1. Trong Firebase Console của dự án dùng để build, mở **Authentication → Sign-in method → Google**, bật nhà cung cấp, chọn email hỗ trợ và lưu. Giữ Email/Password để người dùng vẫn đăng nhập được bằng mật khẩu.
+2. Trên Web, vào **Authentication → Settings → Authorized domains**. Thêm đúng tên miền Vercel đang dùng, tên miền riêng nếu có và `localhost` nếu thử cục bộ. Chỉ nhập tên miền, bỏ giao thức và đường dẫn. Bản Web dùng bốn biến Firebase ở trên và cửa sổ đăng nhập của Firebase. Không thêm OAuth client secret vào ứng dụng.
+3. Trên Android, đăng ký ứng dụng `vn.cleanfood.cleanfoodai` trong cùng dự án Firebase, thêm SHA-1 của từng khóa ký dùng để thử hoặc phát hành. Dùng cấu hình Firebase của ứng dụng Android và truyền thêm `GOOGLE_SERVER_CLIENT_ID` trong tệp `--dart-define-from-file`. Giá trị này là mã OAuth loại **Web application** của cùng dự án, kết thúc bằng `.apps.googleusercontent.com`. Khi thiếu mã này, ứng dụng ẩn nút Google trên Android.
+4. Nếu build iOS, dùng cấu hình Firebase iOS, truyền thêm cả `GOOGLE_SERVER_CLIENT_ID` và `GOOGLE_IOS_CLIENT_ID`. Đăng ký `REVERSED_CLIENT_ID` của ứng dụng iOS làm URL scheme trong `ios/Runner/Info.plist` theo [hướng dẫn iOS](https://pub.dev/packages/google_sign_in_ios) trước khi bật nút.
+
+Sau khi triển khai, mở **Cá nhân → Đăng nhập hoặc đăng ký → Tiếp tục với Google**. Chọn tài khoản thử, kiểm tra email và UID trong **Authentication → Users**, tải lại rồi đăng xuất. Đăng nhập Google không tự bật đồng bộ hoặc cấp quyền quản trị. Tài khoản có Google sẽ được yêu cầu xác thực lại bằng Google khi xóa. Xem [Firebase Auth cho Flutter](https://firebase.google.com/docs/auth/flutter/federated-auth) và [cấu hình Android](https://pub.dev/packages/google_sign_in_android).
+
 ## Web
 
 Bắt đầu tại thư mục gốc với Flutter trong PATH. Cài đặt phụ thuộc theo [SETUP](SETUP.md).

@@ -1,5 +1,11 @@
 # Kết quả xác minh
 
+## Đăng nhập Google · 03/01/2027
+
+- Chrome 390 × 850, Web debug và Firebase Emulator. [Kiểm thử Google](../frontend/tool/google_auth_smoke.cjs) đã qua các bước hủy rồi đăng nhập lại, khôi phục phiên khi tải lại, kiểm tra hộp thoại xóa tài khoản dùng Google, đăng xuất và đăng nhập lại ở trang quản trị. Tài khoản thường bị từ chối quyền quản trị. Không thực hiện xóa tài khoản.
+- Dùng bản debug khi chạy `admin-demo.cmd`. Với bản release kết nối Emulator, sau khi tải lại trang, cửa sổ đăng nhập tiếp theo có thể mở nhầm tên miền Firebase của dự án demo. FlutterFire khôi phục địa chỉ Auth Emulator trên localhost trong chế độ debug.
+- Kiểm thử email với hai tài khoản và đồng bộ qua Emulator đạt. Flutter analyze không báo lỗi, 13/13 bài kiểm thử đạt. Đã build APK debug. Chưa xác minh OAuth bằng tài khoản Google thật trên Vercel, Android hoặc iOS.
+
 ## Đăng nhập và thực đơn riêng · 01/01/2027
 
 - Windows, Flutter Web và SQLite v4. `flutter analyze --no-pub` không báo lỗi. `flutter test --no-pub` đạt 13/13. [Kiểm thử tài khoản](../frontend/test/account_menu_test.dart) chuyển qua khách và hai tài khoản, kiểm tra kết quả ghi đến muộn, tách món, nhật ký, thực đơn, kế hoạch và hàng đợi đồng bộ. [Kiểm thử giao diện](../frontend/test/ui_test.dart) kiểm tra kế hoạch ngày mai và mở khẩu phần 200 g từ thực đơn đã lưu mà chưa ghi bữa.
